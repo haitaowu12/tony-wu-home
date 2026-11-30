@@ -26,7 +26,7 @@ const modelingProject = featuredProjects.find((project) => project.title === "Mo
 const studyProjects = featuredProjects.filter((project) => project.title === "RailClear" || project.title === "RAMS Workbench").sort((a) => a.title === "RAMS Workbench" ? -1 : 1);
 const railEnergyProject = featuredProjects.find((project) => project.title === "Rail Energy")!;
 const anatomyProjects = featuredProjects.filter((project) => project.group === "anatomy");
-const indexedProjects = [modelingProject, spotlightProject, featuredProjects.find((project) => project.title === "Leadership Toolbox")!];
+const indexedProjects = [modelingProject, featuredProjects.find((project) => project.title === "Answer with SysML")!, spotlightProject, featuredProjects.find((project) => project.title === "Leadership Toolbox")!];
 const learningProjects = featuredProjects.filter((project) => project.group === "learning");
 const asterfall = learningProjects.find((project) => project.title === "SE Learning Quest")!;
 const learningExperiments = learningProjects.filter((project) => project !== asterfall);
@@ -298,8 +298,8 @@ function App() {
 
         <div className="project-index" role="group" aria-label="More selected work">
           {indexedProjects.map((project) => <article key={project.title} id={project === modelingProject ? "modeling-lab" : undefined} tabIndex={project === modelingProject ? -1 : undefined}>
-            <header className="project-index__heading"><h3>{project.title}</h3>{(project === modelingProject || project === spotlightProject) && <p className="availability">{project === modelingProject ? "Browser prototype" : "Research with Cleo Wong"}</p>}</header>
-            <div className="project-index__body"><p>{project === modelingProject ? "Open a SysML v2 model. Explore its structure, review changes, and share a reader." : project === spotlightProject ? "Assess project drivers, inspect process recommendations, record decisions and prepare a report." : project.teaser}</p>
+            <header className="project-index__heading"><h3>{project.title}</h3>{project === spotlightProject ? <p className="availability">Research with Cleo Wong</p> : project.availabilityLabel && <p className="availability">{project.availabilityLabel}</p>}</header>
+            <div className="project-index__body"><p>{project === modelingProject ? "Open a SysML v2 model. Explore its structure, review changes, and share a reader." : project.teaser ?? project.summary}</p>
               <details className="inline-details"><summary>{project === spotlightProject ? "The tailoring approach" : project.preview ? "Interface & project details" : "About the project"}</summary>{project !== spotlightProject && <p>{project.summary}</p>}
                 {project === spotlightProject && <div className="project-story__steps">{profile.featuredStory.steps.map((step) => <section key={step.label}><h4>{step.title}</h4><p>{step.text}</p></section>)}</div>}
                 {project.preview && <ProjectPreview project={project} sizes="(max-width: 700px) calc(100vw - 40px), min(45vw, 560px)" />}

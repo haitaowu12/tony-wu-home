@@ -52,7 +52,7 @@ export function ProjectDetail({ project, back }: { project: SelectedProject; bac
 const categories = [{ id: "all", title: "Everything", shortTitle: "All", icon: "grid" }, { id: "engineering", title: "Engineering", shortTitle: "Engineering", icon: "folder" }, { id: "history", title: "History", shortTitle: "History", icon: "globe" }, { id: "learning", title: "Learning & play", shortTitle: "Play", icon: "play" }];
 const belongs = (project: SelectedProject, category: string) => category === "all" || (category === "engineering" && (project.group === "tool" || project.group === "anatomy")) || (category === "history" && project.group === "atlas") || (category === "learning" && project.group === "learning");
 const orderedProjects = [...publicProjects].sort((a, b) => {
-  const order = ["World History Atlas", "Modeling Lab", "SE Learning Quest"];
+  const order = ["World History Atlas", "Modeling Lab", "SE Learning Quest", "Answer with SysML"];
   return (order.indexOf(a.title) < 0 ? 99 : order.indexOf(a.title)) - (order.indexOf(b.title) < 0 ? 99 : order.indexOf(b.title));
 });
 

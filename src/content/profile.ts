@@ -125,7 +125,7 @@ export const profile = {
       {
         label: "The artifact",
         title: "A tool you can question.",
-        text: "Explore the assessment, inspect process recommendations, and review the guidance behind them.",
+        text: "See why a process was assigned Basic, Standard, or Comprehensive rigour. If you choose a lighter approach, record how the team will still meet the required outcome and what evidence it can reuse.",
       },
     ],
   },
@@ -173,16 +173,15 @@ export const profile = {
     },
     {
       title: "Right-sized systems engineering for infrastructure programs",
-      status: "Paper in development",
+      status: "Manuscript draft",
       summary:
-        "Developing a method for matching systems engineering rigor to project drivers, process dependencies, organizational conditions, and delivery risk. The paper explains how tailoring decisions are justified and revisited as a project changes.",
-      linkPlaceholder: "Paper link pending",
+        "The draft connects project conditions to recommendations for individual systems engineering processes. It uses a worked assessment and practitioner cases to show how teams can explain their choices and revisit them as a project changes.",
     },
     {
       title: "Applying Adaptability Practices to Transit Concepts of Operations",
       status: "Working paper",
       summary:
-        "How should a transit concept of operations respond when service needs, operating assumptions, or system configurations change? This paper draws on published cases and established adaptability practices to connect operating intent with justified revisions to requirements, design, and operating arrangements over long development and service lives.",
+        "How can a railway expansion keep its concept of operations useful as service needs and delivery plans change? The draft uses phased service targets and an illustrative trade study to examine how infrastructure, fleet and operating arrangements can change over time.",
     },
     {
       title: "Designing for the Next Upgrade: Applying Adaptability to Rail and Transit Procurement",
@@ -192,15 +191,15 @@ export const profile = {
     },
     {
       title: "Beyond System Completion: Planning for Operable and Adaptable Transit Facilities",
-      status: "Abstract and outline in development",
+      status: "Maintenance facility draft",
       summary:
-        "Contract completion and subsystem tests leave a further question: can the whole facility deliver its intended service with the people, procedures, and maintenance support available? This paper uses mission analysis, human systems integration, validation, and adaptability practices to connect service outcomes with requirements, responsibilities, and evidence before handover and during later change.",
+        "Can a maintenance facility deliver the work its operator needs on opening day and as service changes? The draft uses public cases and an illustrative maintenance shift to examine staffing, procedures, equipment and the evidence an operator needs before taking over.",
     },
     {
       title: "INCOSE–APTA Systems Lifecycle Engineering (SLE)",
       status: "Standards development in progress",
       summary:
-        "Helping develop the proposed SLE standard through a transit lifecycle framework, reusable practice modules, and guidance for applying them to different projects. Current work focuses on lifecycle responsibilities, interfaces, tailoring, and evidence.",
+        "Helping develop a proposed transit lifecycle framework and 14 practice modules. The work connects lifecycle responsibilities, interfaces, evidence and handover, and examines where existing standards can be reused.",
     },
     {
       title: "Learning through decisions, practice, and reflection",
@@ -359,7 +358,7 @@ export const profile = {
       title: "SE Tailoring Model",
       group: "tool",
       summary:
-        "A framework developed with Cleo Wong for matching systems engineering effort to project needs. Assess project drivers, explore process recommendations, record decisions and prepare a report.",
+        "A framework developed with Cleo Wong for matching systems engineering effort to project needs. Assess project drivers, review the recommended level of rigour for each process, and record your decisions and supporting rationale.",
       status: "public",
       featured: true,
       themes: ["INCOSE TIW 2026", "tailoring", "infrastructure SE"],
@@ -392,15 +391,30 @@ export const profile = {
       },
     },
     {
+      title: "Answer with SysML",
+      group: "tool",
+      teaser: "Turn engineering documents into an interactive explanation backed by an editable SysML v2 model.",
+      summary:
+        "Ask a systems question and give an agent the relevant sources. The agent builds or updates a native model, then uses it to explain architecture, interfaces or behaviour in a browser. Keep the model and its source links so you can update the explanation as the design changes.",
+      status: "public",
+      availabilityLabel: "Open-source skill",
+      featured: true,
+      themes: ["SysML v2", "model-based systems engineering", "interactive explanations"],
+      link: { label: "Explore Answer with SysML on GitHub", href: "https://github.com/haitaowu12/answer-with-sysml" },
+      resources: [
+        { label: "Follow a worked example", href: "https://github.com/haitaowu12/answer-with-sysml/tree/main/examples/source-to-answer" },
+      ],
+    },
+    {
       title: "RailClear",
-      teaser: "How much room does a train need to stop safely? Explore the calculation and what changes it.",
+      teaser: "How much room does a train need to stop safely? Compare braking distances across fleets, failure conditions and routes.",
       group: "tool",
       origin: [
         "When I started as a train control systems engineer, my manager, Firas Al-Tahan, asked me to read IEEE 1474.1 and build a spreadsheet to calculate safe braking distances. It was a way to test my understanding. I finished the spreadsheet and later built an iOS companion app so we could try the calculations on the go. I had a lot of fun with that.",
         "I built RailClear as a reminder of where I started in rail and transit. I hope it gets more people curious about what goes on behind the scenes and gives them a way to explore the thinking that goes into keeping passengers safe.",
       ],
       summary:
-        "Compare safe-braking distances for different train fleets, failures and route options. Inspect the governing cases and export calculation records.",
+        "Run a synthetic corridor study and inspect the cases that govern each section’s braking distance. Review sampled results alongside continuous bounds where available, then download a study pack with the report, restorable inputs and calculation records.",
       status: "prototype",
       availabilityLabel: "Prototype",
       link: { label: "Open RailClear", href: "https://railclear.web.app/" },
@@ -417,10 +431,10 @@ export const profile = {
     },
     {
       title: "RAMS Workbench",
-      teaser: "Explore a Crossrail-informed ventilation example, from hazards to verification.",
+      teaser: "Review a hazard or failure mode and follow its controls, requirements and verification evidence in one workspace.",
       group: "tool",
       summary:
-        "Create and review reliability, availability, maintainability and safety studies. Try a Crossrail-informed ventilation example, trace hazards through controls and requirements to verification, and inspect conflicting declarations and receiving conditions. Retain RAM and fault-tree calculations, compare baselines, and export a study to share.",
+        "Build reliability, availability, maintainability and safety studies. Start with a complete station study or a Crossrail-informed ventilation example. Keep the selected finding in view as you move between analysis, evidence and follow-up actions, or switch to the worksheet to scan findings. Compare baselines and export a study for review.",
       status: "prototype",
       availabilityLabel: "Prototype",
       learningGuide: { label: "Read the RAMS Field Guide", href: "https://rams-workbench.web.app/learn/" },
