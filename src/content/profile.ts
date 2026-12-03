@@ -95,11 +95,6 @@ export const profile = {
       "My work now connects engineering with technical leadership, responsible AI, and learning. I build models, tools, and experiences that help people examine assumptions and make decisions.",
     ],
   },
-  learningStory: {
-    title: "What if a systems problem were an adventure?",
-    summary: "Play Iona Vale, a keeper in training, across six island regions. Discover why working parts do not always make a working whole.",
-    invitation: "Read the scene. Choose an action. Explore the consequences.",
-  },
   atlasStory: {
     title: "A world of histories, side by side.",
     basis: "I started this atlas while telling my daughter history stories: where did each story happen, and what was happening elsewhere? English and Chinese let us explore the wider world while staying connected to our Chinese heritage. Inspired by DeanChensj and the contributors to Jiangshan Map (江山时序), the atlas includes attributed adaptations of their work and is now independently maintained.",
@@ -205,9 +200,9 @@ export const profile = {
       title: "Learning through decisions, practice, and reflection",
       status: "Work in progress",
       summary:
-        "World History Atlas connects histories, places, lives, and sources in English and Chinese. Asterfall explores systems thinking through story and consequences; Personal Growth Copilot adds practice and reflection.",
+        "In Breakwater, moving one radio buoy changes whether a ferry gets a warning. In Signal Floor, three teams have to work out what to tell each other before anyone can act.",
       link: {
-        label: "Explore Asterfall",
+        label: "Play Breakwater",
         href: "https://asterfall.web.app/",
       },
     },
@@ -464,6 +459,40 @@ export const profile = {
       link: { label: "Explore Leadership Toolbox", href: "https://leadership-toolbox.web.app/" },
     },
     {
+      title: "Breakwater",
+      group: "learning",
+      teaser: "Pilot a rescue cutter and build a radio route to a moving ferry.",
+      summary: "Three harbour watches put different links in the warning chain to the test. Position buoys, reach the ferry crew and read the timed record to see where the warning stopped. A floodgate drill lets you try the same reasoning on another system.",
+      status: "public",
+      featured: true,
+      themes: ["systems thinking", "verification", "human factors"],
+      link: { label: "Play Breakwater", href: "https://asterfall.web.app/" },
+      preview: {
+        src: "./project-previews/breakwater.webp",
+        smallSrc: "./project-previews/breakwater-720.webp",
+        alt: "A rescue cutter beside a radio buoy and rocky islands on the harbour chart",
+        width: 1280,
+        height: 720,
+      },
+    },
+    {
+      title: "Signal Floor",
+      group: "learning",
+      teaser: "One team sees the board, another knows the goal, and runners carry messages between them.",
+      summary: "Invite four, six or ten people into a room. Choose a human coordinator or automatic prompts, play an eight-minute shift, then compare what each team knew when it made a decision. The group can download its debrief notes and switch roles.",
+      status: "public",
+      featured: true,
+      themes: ["leadership", "delegation", "team communication"],
+      link: { label: "Play Signal Floor", href: "https://asterfall.web.app/signal-floor/" },
+      preview: {
+        src: "./project-previews/signal-floor.webp",
+        smallSrc: "./project-previews/signal-floor-720.webp",
+        alt: "The floor team's checkerboard with two units, a moving cart and a runner's instructions",
+        width: 1280,
+        height: 850,
+      },
+    },
+    {
       title: "SE Learning Quest",
       teaser: "A systems-thinking adventure about a failed warning network and decisions with consequences.",
       group: "learning",
@@ -472,7 +501,7 @@ export const profile = {
       status: "public",
       featured: true,
       themes: ["systems thinking", "story-driven learning", "lifecycle decisions"],
-      link: { label: "Play Asterfall", href: "https://asterfall.web.app/" },
+      link: { label: "Play Asterfall", href: "https://asterfall.web.app/#classic" },
       preview: {
         src: "./project-previews/asterfall-2026-10-25.webp",
         smallSrc: "./project-previews/asterfall-2026-10-25-720.webp",

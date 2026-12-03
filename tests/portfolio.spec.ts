@@ -24,7 +24,9 @@ test('personal identity, public links and responsive content remain usable', asy
   await expect(play.getByRole('heading', { name: 'Asterfall: The Last Relay', exact: true })).toBeVisible();
   await expect(atlas.getByRole('link', { name: 'Explore World Atlas', exact: true })).toHaveAttribute('href', 'https://world-history-atlas-guide.web.app/');
   await expect(modeling.getByRole('link', { name: 'Open Modeling Lab', exact: true })).toHaveAttribute('href', 'https://modeling-lab.web.app/');
-  await expect(play.getByRole('link', { name: 'Play Asterfall', exact: true })).toHaveAttribute('href', 'https://asterfall.web.app/');
+  await expect(play.getByRole('link', { name: 'Play Asterfall', exact: true })).toHaveAttribute('href', 'https://asterfall.web.app/#classic');
+  await expect(page.getByRole('link', { name: 'Play Breakwater', exact: true }).first()).toHaveAttribute('href', 'https://asterfall.web.app/');
+  await expect(page.getByRole('link', { name: 'Play Signal Floor', exact: true })).toHaveAttribute('href', 'https://asterfall.web.app/signal-floor/');
   for (const [name, slug] of [['Railway Anatomy', 'railway-anatomy'], ['Engine Anatomy', 'engine-anatomy']]) {
     const entry = page.locator(`#${slug}`);
     await expect(entry.getByRole('link', { name: `Explore ${name}`, exact: true })).toHaveAttribute('href', `https://${slug}.web.app/`);
