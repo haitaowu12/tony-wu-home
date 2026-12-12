@@ -15,9 +15,16 @@ try {
   // The production bundler resolves extensionless imports. Node's test loader
   // needs the emitted extension; keep source logic unchanged.
   writeFileSync(compiledModel, readFileSync(compiledModel, 'utf8').replace('"../content/profile"', '"../content/profile.js"'));
-  const { apps, makeWindow, fitWindow, publicProjects, projectId } = await import(pathToFileURL(compiledModel));
+  const { apps, makeWindow, fitWindow, publicProjects, projectId, matchesProject, skyTrain } = await import(pathToFileURL(compiledModel));
   assert.equal(new Set(publicProjects.map(projectId)).size, publicProjects.length, 'Public project routes must be unique');
   assert(publicProjects.every(project => project.status !== 'local-private' && /^https:\/\//.test(project.link?.href ?? '')), 'Every Explorer project must have an existing public destination');
+  assert.equal(new Set(apps.map(app => app.id)).size, apps.length);
+  assert.equal(projectId(skyTrain), 'skytrain-metro-vancouver');
+  assert.equal(skyTrain.resources.length, 3);
+  assert.equal(publicProjects.filter(project => matchesProject(project, '普天之下')).length, 1);
+  const { recentProjects } = await import(pathToFileURL(join(temporary, 'content/profile.js')));
+  assert(recentProjects.every(project => publicProjects.includes(project)));
+  assert.equal(new Set(recentProjects.map(project => project.update.order)).size, recentProjects.length);
   const viewports = [{ width: 320, height: 360 }, { width: 375, height: 670 }, { width: 768, height: 884 }, { width: 1440, height: 760 }];
   let checked = 0;
   for (const bounds of viewports) for (const app of apps) {
@@ -34,6 +41,9 @@ try {
   }
   const html = readFileSync('dist/index.html', 'utf8');
   for (const text of ['Tony <em>Wu.</em>', 'P.Eng (ON, BC), MIRSE, PMP, CSEP', 'Project source and credits', 'id="world-atlas"', 'id="playground"', 'view=explorer']) assert(html.includes(text), `Prerender must preserve ${text}`);
+  for (const project of recentProjects) {
+    assert(html.includes(project.link.href) && html.includes(project.update.text), project.title + ' must be available without JavaScript');
+  }
   assert(!html.includes('dist/server'), 'Server output is not a public asset');
   console.log(`Explorer checks passed: ${publicProjects.length} existing public project routes, ${checked * 10} viewport/drag/resize bounds, prerendered identity and credits.`);
 } finally { rmSync(temporary, { recursive: true, force: true }); }

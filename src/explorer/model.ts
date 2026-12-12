@@ -2,6 +2,7 @@ import { profile, type SelectedProject } from "../content/profile";
 
 export const apps = [
   { id: "welcome", title: "Home", subtitle: "A curious mind, at work", icon: "home", color: "copper" },
+  { id: "updates", title: "What’s new", subtitle: "Recent work and releases", icon: "document-text", color: "gold" },
   { id: "projects", title: "Projects", subtitle: "Tools, models & experiments", icon: "folder", color: "blue" },
   { id: "atlas", title: "World Atlas", subtitle: "Histories, side by side", icon: "globe", color: "sky" },
   { id: "play", title: "Playground", subtitle: "Learn through decisions", icon: "play", color: "gold" },
@@ -16,6 +17,11 @@ export const projectTitle = (project: SelectedProject) => project.title === "SE 
 export const publicProjects: SelectedProject[] = profile.projects.filter(project => project.status !== "local-private");
 export const statusLabel = (project: SelectedProject) => project.availabilityLabel ?? (project.title === "SE Learning Quest" ? "Game prototype" : project.status === "prototype" ? "Prototype" : "Public");
 
+export const skyTrain = publicProjects.find(project => projectId(project) === "skytrain-metro-vancouver")!;
+export const matchesProject = (project: SelectedProject, term: string) =>
+  [project.title, projectTitle(project), project.chineseTitle, project.teaser, project.summary,
+    project.update?.text, ...project.themes].join(" ").toLowerCase().includes(term.trim().toLowerCase());
+
 export type Bounds = { width: number; height: number };
 export type DesktopWindow = { id: AppId; x: number; y: number; width: number; height: number; minimized: boolean; maximized: boolean; z: number };
 export function fitWindow(window: DesktopWindow, bounds: Bounds): DesktopWindow {
@@ -26,5 +32,5 @@ export function fitWindow(window: DesktopWindow, bounds: Bounds): DesktopWindow 
 export function makeWindow(id: AppId, bounds: Bounds, order: number): DesktopWindow {
   const width = Math.min(id === "contact" ? 620 : 930, bounds.width - 56);
   const height = Math.min(id === "contact" ? 480 : 640, bounds.height - 48);
-  return fitWindow({ id, x: Math.max(132, (bounds.width - width) / 2) + (order % 4) * 22, y: 28 + (order % 4) * 22, width, height, minimized: false, maximized: false, z: order + 1 }, bounds);
+  return fitWindow({ id, x: (bounds.width - width) / 2 + (order % 4) * 22, y: Math.max(12, (bounds.height - height) * .34) + (order % 4) * 22, width, height, minimized: false, maximized: false, z: order + 1 }, bounds);
 }

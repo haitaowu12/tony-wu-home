@@ -6,6 +6,8 @@ export type Link = {
 export type SelectedProject = {
   title: string;
   chineseTitle?: string;
+  /** Short, public-facing notes for the current edition, in feature order. */
+  update?: { order: number; label: string; text: string };
   summary: string;
   origin?: string[];
   status: "public" | "prototype" | "local-private";
@@ -71,6 +73,9 @@ const leadershipPaper = {
     href: "https://incose.onlinelibrary.wiley.com/doi/10.1002/iis2.70143",
   },
 };
+
+const gameURL = "https://skytrain-metro-vancouver.techiesea.chatgpt.site/";
+export const edition = "December 2026";
 
 export const profile = {
   canonicalUrl: "https://tony-wu-home.web.app/",
@@ -173,7 +178,7 @@ export const profile = {
         "The draft connects project conditions to recommendations for individual systems engineering processes. It uses a worked assessment and practitioner cases to show how teams can explain their choices and revisit them as a project changes.",
     },
     {
-      title: "Applying Adaptability Practices to Transit Concepts of Operations",
+      title: "Adaptable Transit Concepts of Operations",
       status: "Working paper",
       summary:
         "How can a railway expansion keep its concept of operations useful as service needs and delivery plans change? The draft uses phased service targets and an illustrative trade study to examine how infrastructure, fleet and operating arrangements can change over time.",
@@ -195,6 +200,11 @@ export const profile = {
       status: "Standards development in progress",
       summary:
         "Helping develop a proposed transit lifecycle framework and 14 practice modules. The work connects lifecycle responsibilities, interfaces, evidence and handover, and examines where existing standards can be reused.",
+    },
+    {
+      title: "When does a verification result expire?",
+      status: "Research in progress",
+      summary: "One team accepts a revision. Another withdraws its approval before release. I’m exploring how to test that handoff and what an engineer would need to know before relying on the earlier result.",
     },
     {
       title: "Learning through decisions, practice, and reflection",
@@ -269,9 +279,11 @@ export const profile = {
   projects: [
     {
       title: "World History Atlas",
+      update: { order: 4, label: "History", text: "Play the timeline at your own pace. Pause at a date and compare the stories unfolding in different parts of the world." },
+      teaser: "What else was happening in the world when the Southern Song ruled southern China?",
       chineseTitle: "普天之下",
       group: "atlas",
-      summary: "Put each story back in its world. Explore people, places, and events across regions and time, in English and Chinese. Follow guided readings, compare histories side by side, and keep a personal notebook with bookmarks and notes.",
+      summary: "Start at 1200 CE and move between the map, timeline and readings in English or Chinese. Follow a person across regions, compare events from the same period and save stories in your notebook.",
       status: "public",
       featured: true,
       themes: ["history & geography", "connected lives", "English / 中文"],
@@ -286,13 +298,14 @@ export const profile = {
     },
     {
       title: "Railway Anatomy",
+      update: { order: 2, label: "Guided study", text: "Predict what the control room will see when a set of points moves. Check your answer against the position and detection shown in the model." },
       origin: ["I work in the railway industry, and I often see graduates arrive with strong engineering fundamentals but little exposure to how a railway works as a whole. Much of that picture has to be built on the job: how vehicles, track, power, signalling, communications, stations and the people around them fit together.", "I built Railway Anatomy to make that picture easier to explore. You can start with a familiar place or piece of equipment, look inside it, and follow the relationships into other systems. I hope it gives young professionals a useful starting point, and helps experienced practitioners see beyond their own discipline, compare explanations and share what they know."],
       group: "anatomy",
-      teaser: "Go inside a railway. Inspect its assemblies, then explore the forces, energy and information that connect them.",
+      teaser: "Follow a command from the control room to a turnout, then watch the wheels pass through it.",
       summary: "Explore vehicles, energy, track, stations, networks and maintenance through six connected study workspaces. Follow the point-machine setting into a complete turnout, then watch both wheels take the straight or diverging route. A crossing close-up separates tread support at the wing rail and nose from guidance at the opposite check rail. Inspect other assemblies, compare control responsibilities and explore the people behind railway operation and maintenance.",
       status: "public",
       featured: true,
-      availabilityLabel: "Public · v10.2.0 · Illustrated railway studies",
+      availabilityLabel: "Interactive railway studies",
       themes: ["railway systems", "illustrated assemblies", "guided learning"],
       link: { label: "Explore Railway Anatomy", href: "https://railway-anatomy.web.app/" },
       resources: [
@@ -310,10 +323,11 @@ export const profile = {
     },
     {
       title: "Engine Anatomy",
+      update: { order: 3, label: "Experiment", text: "When a helicopter asks for more power, will its shaft recover speed within 30 seconds? Make a prediction, then run the model or step through the readings." },
       origin: ["I began my career at Pratt & Whitney Canada, working on aircraft engine controls. This project grew from wanting to show how control logic connects with the engine’s moving parts.", "My daughter and I built the LEGO Technic H175 together. The real helicopter uses an engine from a programme I worked on, which gave us a personal reason to explore the model’s gears and rotor mechanisms."],
       group: "anatomy",
-      teaser: "Explore the engines that power flight and see how their components work together.",
-      summary: "An interactive look at aircraft engines, with a LEGO H175 mechanism study.",
+      teaser: "Trace the path from burning fuel to a turning rotor. Try a change in load and see how the engine responds.",
+      summary: "Follow air through a turbine, inspect the shafts and gears, then compare the power the turbine delivers with the load on the shaft. The guided studies connect each step to the engine model. A separate LEGO H175 study follows the gearing in a helicopter.",
       status: "public",
       featured: true,
       themes: ["engine architecture", "control response", "interactive models"],
@@ -387,6 +401,7 @@ export const profile = {
     },
     {
       title: "Answer with SysML",
+      update: { order: 7, label: "Open source", text: "Follow a worked example from a source document to an editable SysML v2 model and a browser explanation. Inspect the evidence behind each view." },
       group: "tool",
       teaser: "Turn engineering documents into an interactive explanation backed by an editable SysML v2 model.",
       summary:
@@ -426,6 +441,7 @@ export const profile = {
     },
     {
       title: "RAMS Workbench",
+      update: { order: 5, label: "Engineering tool", text: "Start with the ventilation study. Trace a failure to its controls, inspect a bow tie or fault tree, and check which evidence supports the decision." },
       teaser: "Review a hazard or failure mode and follow its controls, requirements and verification evidence in one workspace.",
       group: "tool",
       summary:
@@ -439,7 +455,7 @@ export const profile = {
       ],
       link: { label: "Open RAMS Workbench", href: "https://rams-workbench.web.app/" },
       featured: true,
-      themes: ["hazard analysis", "RAM studies", "evidence traceability"],
+      themes: ["hazard analysis", "RAM studies", "bow ties", "fault trees", "evidence traceability"],
       preview: {
         src: "./project-previews/rams-workbench-crossrail-2026-11-05.webp",
         smallSrc: "./project-previews/rams-workbench-crossrail-2026-11-05-720.webp",
@@ -459,7 +475,25 @@ export const profile = {
       link: { label: "Explore Leadership Toolbox", href: "https://leadership-toolbox.web.app/" },
     },
     {
+      title: "SkyTrain: Metro Vancouver",
+      group: "learning",
+      teaser: "Walk Main Street, catch a bus and transfer to SkyTrain. Then try running the network.",
+      summary: "Explore Metro Vancouver as a traveller, operator or planner in this unofficial browser game. Start with a walk around Waterfront, or try a bus and rail journey on the regional map. The map downloads about 27 MB on first use. A desktop keyboard works best.",
+      update: { order: 1, label: "New game", text: "Plan a trip by bus and SkyTrain, then switch to the operator’s or planner’s view of the same Vancouver network." },
+      status: "public",
+      availabilityLabel: "Unofficial browser game · v0.8",
+      featured: true,
+      themes: ["SkyTrain", "transit", "railway operations", "Vancouver", "network planning"],
+      link: { label: "Play SkyTrain", href: gameURL },
+      resources: [
+        { label: "Explore Waterfront", href: gameURL + "play/journey.html" },
+        { label: "Try the network sandbox", href: gameURL + "play/network.html" },
+        { label: "Open the regional map", href: gameURL + "play/regional.html" },
+      ],
+    },
+    {
       title: "Breakwater",
+      update: { order: 6, label: "Solo game", text: "Move a radio buoy, send a warning and check whether the ferry crew gets it in time. Replay the watch to find the missing link." },
       group: "learning",
       teaser: "Pilot a rescue cutter and build a radio route to a moving ferry.",
       summary: "Three harbour watches put different links in the warning chain to the test. Position buoys, reach the ferry crew and read the timed record to see where the warning stopped. A floodgate drill lets you try the same reasoning on another system.",
@@ -477,6 +511,7 @@ export const profile = {
     },
     {
       title: "Signal Floor",
+      update: { order: 8, label: "Team workshop", text: "Give the floor team, runners and control room different information. Compare their accounts after an eight-minute shift to see where instructions broke down." },
       group: "learning",
       teaser: "One team sees the board, another knows the goal, and runners carry messages between them.",
       summary: "Invite four, six or ten people into a room. Choose a human coordinator or automatic prompts, play an eight-minute shift, then compare what each team knew when it made a decision. The group can download its debrief notes and switch roles.",
@@ -631,3 +666,8 @@ export const profile = {
       "Built by Tony Wu, systems engineer and builder working across technical leadership, practical engineering tools, responsible AI, and learning experiences.",
   },
 };
+
+
+export const recentProjects = profile.projects
+  .filter((project) => project.status !== "local-private" && project.update && project.link)
+  .sort((a, b) => a.update!.order - b.update!.order);

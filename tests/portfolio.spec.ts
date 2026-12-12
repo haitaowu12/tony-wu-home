@@ -75,3 +75,41 @@ test('the personal page and project explanations remain usable without JavaScrip
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   } finally { await context.close(); }
 });
+
+test('December projects, search and motion controls are usable in Explorer', async ({ page }, info) => {
+  await page.goto('?view=explorer');
+  const home = page.getByRole('navigation', { name: 'Explore Tony OS' });
+  await expect(home.getByRole('button')).toHaveCount(6);
+  const game = page.getByRole('link', { name: /^Play SkyTrain/ });
+  await expect(game).toBeInViewport();
+  await expect(game).toHaveAttribute('href', 'https://skytrain-metro-vancouver.techiesea.chatgpt.site/');
+  const train = game.locator('svg.os-train');
+  if (info.project.name.endsWith('-reduce')) {
+    await expect(train).toHaveCSS('animation-name', 'none');
+    await expect(page.getByRole('button', { name: 'Pause scene' })).toBeHidden();
+  } else {
+    await page.getByRole('button', { name: 'Pause scene' }).click();
+    await expect(train).toHaveCSS('animation-play-state', 'paused');
+    await page.getByRole('button', { name: 'Play scene' }).click();
+    await expect(train).toHaveCSS('animation-play-state', 'running');
+  }
+  await page.getByRole('button', { name: 'What’s new' }).click();
+  const updates = page.getByRole('region', { name: 'What’s new' });
+  await expect(updates.getByRole('heading', { level: 3 })).toHaveCount(8);
+  await updates.getByRole('button', { name: 'About SkyTrain: Metro Vancouver' }).click();
+  const projects = page.getByRole('region', { name: 'Projects', exact: true });
+  await expect(projects.getByRole('heading', { name: 'SkyTrain: Metro Vancouver' })).toBeVisible();
+  await expect(projects.getByRole('link', { name: /Explore Waterfront/ })).toHaveAttribute('href', /play\/journey.html$/);
+  await page.goBack();
+  await expect(updates.getByRole('heading', { level: 2 })).toBeFocused();
+  await page.getByRole('banner').getByRole('button', { name: 'Back to Home' }).click();
+  await page.getByRole('button', { name: 'Search apps and projects' }).click();
+  const search = page.getByRole('dialog');
+  await search.getByRole('searchbox').fill('普天之下');
+  await search.getByRole('button', { name: /World History Atlas/ }).click();
+  await expect(projects.getByRole('heading', { name: /World History Atlas/ })).toBeVisible();
+  const preview = projects.getByRole('link', { name: 'View full screenshot: World History Atlas' });
+  await expect(preview.locator('.os-symbol')).toHaveCSS('width', '15px');
+  await preview.click();
+  await expect(page.getByRole('dialog').getByRole('heading')).toHaveText('World History Atlas');
+});

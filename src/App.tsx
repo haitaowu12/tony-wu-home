@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import StandardPage from "./StandardPage";
 import Explorer from "./explorer/Explorer";
 import "./explorer/explorer.css";
+import "./explorer/harbour.css";
 
 /** Keep the complete public page in the initial HTML. Existing section links and
  * the explicit page view keep their reading route; the desktop is enhancement. */

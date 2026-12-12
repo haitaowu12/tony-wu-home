@@ -329,3 +329,9 @@ summary:focus-visible { outline-offset: 2px; }
 
 .anatomy-work { scroll-margin-top: calc(var(--nav-height) + 24px); }
 .anatomy-pair .project-preview img { object-position: center; }
+
+.release-notes { margin: -8px 0 28px; }
+.release-notes summary { width:fit-content; padding:12px 0; cursor:pointer; font-weight:600; color:var(--signal); }
+.release-notes ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:22px 36px; padding:0; list-style:none; }
+.release-notes a { font-weight:600; }
+.release-notes p { margin-top:6px; color:var(--muted); }

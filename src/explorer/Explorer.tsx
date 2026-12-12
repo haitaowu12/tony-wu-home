@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { PreviewProvider } from "../components/ScreenshotViewer";
-import { Home, Projects, ProjectDetail, Playground, About, Research, Contact } from "./AppViews";
+import { Home, Harbour, VancouverTime } from "./Harbour";
+import { Updates, Projects, ProjectDetail, Playground, About, Research, Contact } from "./AppViews";
 import { Icon } from "./Icons";
-import { apps, fitWindow, isAppId, makeWindow, projectId, projectTitle, publicProjects, type AppId, type Bounds, type DesktopWindow } from "./model";
+import { apps, matchesProject, fitWindow, isAppId, makeWindow, projectId, projectTitle, publicProjects, type AppId, type Bounds, type DesktopWindow } from "./model";
 import { cancelSurfaceMotion, enterSurface, exitSurface, reducedMotion, useModalMotion } from "./motion";
 
 const appFor = (id: AppId) => apps.find(app => app.id === id)!;
@@ -18,7 +19,8 @@ function Search({ visible, close, open }: { visible: boolean; close: () => void;
   }, [visible]);
   const term = query.trim().toLowerCase();
   const matchingApps = apps.filter(app => `${app.title} ${app.subtitle}`.toLowerCase().includes(term));
-  const matchingProjects = publicProjects.filter(project => `${projectTitle(project)} ${project.themes.join(" ")} ${project.summary}`.toLowerCase().includes(term));
+  const matchingProjects = publicProjects.filter(project => matchesProject(project, term));
+  const total = matchingApps.length + matchingProjects.length;
   const launch = (id: AppId, project?: string) => dismiss(() => open(id, project));
   return <dialog className="os-search-dialog" ref={dialog} aria-labelledby="os-search-title" onClose={close} onCancel={event => { event.preventDefault(); dismiss(); }} onKeyDownCapture={event => {
     if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
@@ -26,7 +28,7 @@ function Search({ visible, close, open }: { visible: boolean; close: () => void;
   }}>
     <header><h2 id="os-search-title">Find your way around</h2><button className="os-icon-button" onClick={() => dismiss()} aria-label="Close search"><Icon name="close" /></button></header>
     <label className="os-search-input"><Icon name="search" size={23} /><input ref={input} type="search" aria-label="Search apps and projects" placeholder="Search projects, ideas, places…" value={query} onChange={event => setQuery(event.target.value)} autoComplete="off" /></label>
-    <div className="os-search-results"><p className="os-sr-only" role="status">{matchingApps.length + matchingProjects.length} results</p>
+    <div className="os-search-results"><p className="os-sr-only" role="status">{total} {total === 1 ? "result" : "results"}</p>
       {matchingApps.length > 0 && <section><h3>On this desktop</h3>{matchingApps.map(app => <button key={app.id} onClick={() => launch(app.id)}><span className="os-shelf-icon"><Icon name={app.icon} size={28} /></span><span><strong>{app.title}</strong><small>{app.subtitle}</small></span></button>)}</section>}
       {matchingProjects.length > 0 && <section><h3>Projects</h3>{matchingProjects.map(project => <button key={project.title} onClick={() => launch("projects", projectId(project))}><span className="os-shelf-icon"><Icon name={project.group === "learning" ? "play" : project.group === "atlas" ? "globe" : "folder"} size={28} /></span><span><strong>{projectTitle(project)}</strong><small>{project.themes.slice(0, 2).join(" · ")}</small></span></button>)}</section>}
       {!matchingApps.length && !matchingProjects.length && <div className="os-empty"><h3>No results for “{query}”</h3><p>Try a topic such as history, rail, models or learning.</p><button className="os-text-button" onClick={() => { setQuery(""); input.current?.focus(); }}>Clear search</button></div>}
@@ -97,6 +99,7 @@ export default function Explorer() {
   const [appsVisible, setAppsVisible] = useState(false);
   const [helpVisible, setHelpVisible] = useState(false);
   const [motionPreference, setMotionPreference] = useState<"system" | "full" | "reduced">("system");
+  const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const help = useRef<HTMLDialogElement>(null);
@@ -143,7 +146,9 @@ export default function Explorer() {
       return;
     }
     cancelSurfaceMotion(document.querySelector<HTMLElement>(`[data-window="${id}"]`));
-    const targetProject = project ?? (mode === "push" ? selectedProjectRef.current : undefined);
+    const targetProject = project
+      ? publicProjects.some(item => projectId(item) === project) ? project : undefined
+      : mode === "push" ? selectedProjectRef.current : undefined;
     const projectViewChanged = id === "projects" && targetProject !== selectedProjectRef.current && Boolean(document.querySelector('[data-window="projects"]'));
     if (id === "projects") { selectedProjectRef.current = targetProject; setSelectedProject(targetProject); }
     setWindows(current => current.some(item => item.id === id)
@@ -162,7 +167,15 @@ export default function Explorer() {
     if (change.minimized) exitSurface(document.querySelector<HTMLElement>(`[data-window="${id}"]`), commit);
     else commit();
   };
-  const close = (id: AppId) => exitSurface(document.querySelector<HTMLElement>(`[data-window="${id}"]`), () => { pendingDismissalFocus.current = id; setWindows(current => current.filter(item => item.id !== id)); setAnnouncement(`${appFor(id).title} closed`); });
+  const close = (id: AppId) => exitSurface(document.querySelector<HTMLElement>(`[data-window="${id}"]`), () => {
+    pendingDismissalFocus.current = id;
+    if (id === "projects") {
+      selectedProjectRef.current = undefined;
+      setSelectedProject(undefined);
+    }
+    setWindows(current => current.filter(item => item.id !== id));
+    setAnnouncement(`${appFor(id).title} closed`);
+  });
   const select = (id?: string) => {
     const commit = () => {
       selectedProjectRef.current = id;
@@ -171,7 +184,13 @@ export default function Explorer() {
       updateUrl("projects", id, "push");
       flushSync(() => setSelectedProject(id));
     };
-    if (reducedMotion() || !document.startViewTransition) { commit(); return; }
+    // Keep Back immediately available on phones. Only animate a shared
+    // screenshot when both states actually contain that image.
+    if (reducedMotion() || !document.startViewTransition || bounds.current.width <= 760 ||
+        !publicProjects.find(item => projectId(item) === (id ?? selectedProject))?.preview) {
+      commit();
+      return;
+    }
     // Motion Prompt #161 · MIT License (c) 2026 Shohei Ohtaki
     // https://showheyohtaki.github.io/motion-prompt/#161
     const generation = ++transitionGeneration.current;
@@ -257,6 +276,7 @@ export default function Explorer() {
   const content = (id: AppId) => {
     switch (id) {
       case "welcome": return null;
+      case "updates": return <Updates open={open} />;
       case "projects": return <Projects selected={selectedProject} select={select} />;
       case "atlas": return <ProjectDetail project={publicProjects.find(project => project.group === "atlas")!} />;
       case "play": return <Playground open={open} />;
@@ -266,18 +286,31 @@ export default function Explorer() {
     }
   };
   return <PreviewProvider projects={publicProjects}>
-    <div className={`tony-os${activeId ? " has-open-app" : " is-home"}`}>
-      <div className="os-wallpaper" aria-hidden="true"><img src="./assets/tony-os-wallpaper.webp" alt="" /></div>
+    <div className={`tony-os${activeId ? " has-open-app" : " is-home"}`} data-paused={paused || Boolean(activeId || searchVisible || appsVisible || helpVisible)}>
+      <Harbour />
       <a className="os-skip" href="#os-home-apps" onClick={() => open("welcome")}>Skip to apps</a>
-      <header className="os-shell-header"><button className="os-brand" onClick={() => open("welcome")} aria-label="Tony OS home">Tony OS</button><nav className="os-shell-controls" aria-label="Workspace controls">{activeId && <><button onClick={() => open("welcome")} aria-label="Back to Home"><Icon name="home" size={19} /><span>Home</span></button><button onClick={() => setSearchVisible(true)} aria-label="Open search"><Icon name="search" size={20} /><span>Search</span></button><button onClick={() => setAppsVisible(true)} aria-label="Open apps"><Icon name="grid" size={19} /><span>Apps</span></button></>}<button className="os-help-control" onClick={() => setHelpVisible(true)} aria-label="Help and motion settings"><Icon name="info" size={21} /></button></nav></header>
+      <header className="os-shell-header">
+        <button className="os-brand" onClick={() => open("welcome")} aria-label="Tony OS home">
+          <span><img src="./tony/neutral.png" alt="" width="362" height="362" /></span>Tony OS
+        </button>
+        <nav className="os-shell-controls" aria-label="Workspace controls">
+          {activeId ? <button onClick={() => open("welcome")} aria-label="Back to Home"><Icon name="home" size={19} /><span>Home</span></button> : <VancouverTime />}
+          <button className="os-top-search" onClick={() => setSearchVisible(true)} aria-label="Search apps and projects"><Icon name="search" size={18} /><span>Search</span>{!activeId && <kbd>⌘ K</kbd>}</button>
+          {activeId ? <button onClick={() => setAppsVisible(true)} aria-label="Open apps"><Icon name="grid" size={19} /><span>Apps</span></button> :
+            <button className="os-pause" onClick={() => setPaused(value => !value)} aria-label={paused ? "Play scene" : "Pause scene"} title={paused ? "Play scene" : "Pause scene"}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">{paused ? <path d="M3 1 15 8 3 15Z"/> : <><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></>}</svg>
+            </button>}
+          <button className="os-help-control" onClick={() => setHelpVisible(true)} aria-label="Help and motion settings"><Icon name="info" size={23} /></button>
+        </nav>
+      </header>
       <main className="os-desktop" ref={desktop} aria-label="Tony OS desktop">
-        <div className="os-home-layer" inert={Boolean(activeId)} aria-hidden={Boolean(activeId)}><Home open={open} search={() => setSearchVisible(true)} /></div>
+        <div className="os-home-layer" inert={Boolean(activeId)} aria-hidden={Boolean(activeId)}><Home open={open} /></div>
         {windows.map(item => <Window key={item.id} window={item} active={activeId === item.id} bounds={size} focus={() => focusWindow(item.id)} update={change => update(item.id, change)} close={() => close(item.id)} back={() => item.id === "projects" && selectedProject ? select(undefined) : open("welcome")} backLabel={item.id === "projects" && selectedProject ? "Back to projects" : "Back to Home"}>{content(item.id)}</Window>)}
       </main>
       <div className="os-sr-only" aria-live="polite" aria-atomic="true">{announcement}</div>
       <Search visible={searchVisible} close={() => setSearchVisible(false)} open={open} />
       <AppsSheet visible={appsVisible} close={() => setAppsVisible(false)} open={open} />
-      <dialog className="os-help-dialog" ref={help} onClose={() => setHelpVisible(false)} onCancel={event => { event.preventDefault(); closeHelp(); }} aria-labelledby="os-help-title"><header><h2 id="os-help-title">Make yourself at home.</h2><button className="os-icon-button" onClick={() => closeHelp()} aria-label="Close help"><Icon name="close" /></button></header><p>Open an app to explore the things I’m making. Your place stays here when you switch apps.</p><dl><div><dt>Open an app</dt><dd>Click once, or use Tab and Enter.</dd></div><div><dt>Move a window</dt><dd>Drag its title bar. With the title focused, use the arrow keys.</dd></div><div><dt>Resize or maximize</dt><dd>Drag the lower-right corner, or use its arrow-key control. The square button fills the desktop.</dd></div><div><dt>Find something</dt><dd>Use Search, or press <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd>.</dd></div></dl><fieldset className="os-motion-choice"><legend>Motion</legend><div>{(["system", "full", "reduced"] as const).map(value => <button key={value} type="button" aria-pressed={motionPreference === value} onClick={() => setMotionPreference(value)}>{value === "system" ? "Use device setting" : value === "full" ? "Full" : "Reduced"}</button>)}</div></fieldset><div className="os-actions"><button className="os-button" onClick={() => closeHelp(() => { selectedProjectRef.current = undefined; setSelectedProject(undefined); setWindows([]); open("welcome"); })}>Reset desktop</button></div></dialog>
+      <dialog className="os-help-dialog" ref={help} onClose={() => setHelpVisible(false)} onCancel={event => { event.preventDefault(); closeHelp(); }} aria-labelledby="os-help-title"><header><h2 id="os-help-title">Make yourself at home.</h2><button className="os-icon-button" onClick={() => closeHelp()} aria-label="Close help"><Icon name="close" /></button></header><p>Open an app to explore the things I’m making. Your place stays here when you switch apps. Select the train to play SkyTrain, or choose What’s new for recent projects.</p><dl><div><dt>Open an app</dt><dd>Click once, or use Tab and Enter.</dd></div><div><dt>Move a window</dt><dd>Drag its title bar. With the title focused, use the arrow keys.</dd></div><div><dt>Resize or maximize</dt><dd>Drag the lower-right corner, or use its arrow-key control. The square button fills the desktop.</dd></div><div><dt>Find something</dt><dd>Use Search, or press <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd>.</dd></div></dl><fieldset className="os-motion-choice"><legend>Motion</legend><div>{(["system", "full", "reduced"] as const).map(value => <button key={value} type="button" aria-pressed={motionPreference === value} onClick={() => setMotionPreference(value)}>{value === "system" ? "Use device setting" : value === "full" ? "Full" : "Reduced"}</button>)}</div></fieldset><div className="os-actions"><button className="os-button" onClick={() => closeHelp(() => { selectedProjectRef.current = undefined; setSelectedProject(undefined); setWindows([]); setPaused(false); open("welcome"); })}>Reset desktop</button></div></dialog>
     </div>
   </PreviewProvider>;
 }

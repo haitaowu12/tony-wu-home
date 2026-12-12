@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { PreviewProvider, usePreview } from "./components/ScreenshotViewer";
-import { profile, type SelectedProject } from "./content/profile";
+import { edition, recentProjects, profile, type SelectedProject } from "./content/profile";
 
 const statusLabels = { public: "Public", prototype: "Prototype", "local-private": "Local/private" };
 const navItems = [
@@ -200,7 +200,7 @@ function App() {
           <p className="eyebrow">Systems engineer <span aria-hidden="true">·</span> {profile.identity.location}</p>
           <h1 id="hero-title">Tony <em>Wu.</em></h1>
           <p className="hero__title">Engineering, leadership<br /><em>&amp; a curious mind.</em></p>
-          <p className="hero__copy">From aircraft engines to rail networks, my work is about how things fit together. Here are the tools, stories, and learning experiments I’m making along the way.</p>
+          <p className="hero__copy">From aircraft engines to rail networks, I build models that let people test an idea. Try a route across Vancouver or predict how an engine will respond to a change in load.</p>
           <div className="hero__actions" role="group" aria-label="Primary links">
             <a className="button" href="#work">See what I’m building</a>
             <a className="button button--quiet" href="#about">A little about me</a>
@@ -224,8 +224,15 @@ function App() {
 
       <section className="section work" id="work" aria-labelledby="work-title" tabIndex={-1}>
         <header className="section-heading section-heading--work">
-          <h2 id="work-title">A few things I’ve made.</h2>
+          <h2 id="work-title">What I’m building.</h2>
         </header>
+        <details className="release-notes">
+          <summary>What’s new in {edition}</summary>
+          <ul>{recentProjects.map(project => <li key={project.title}>
+            <a href={project.link!.href}>{project.title}</a>
+            <p>{project.update!.text}</p>
+          </li>)}</ul>
+        </details>
         <nav className="project-paths" aria-label="Explore projects by interest"><a onClick={navigateToSection} href="#engineering-studies">Engineering studies</a><a onClick={navigateToSection} href="#anatomy">Inside the system</a><a onClick={navigateToSection} href="#collections">Maps, models &amp; stories</a><a onClick={navigateToSection} href="#playground">Learning through play</a></nav>
         <section className="engineering-work" id="engineering-studies" tabIndex={-1} aria-labelledby="engineering-title">
         <header className="work-subheading"><h3 id="engineering-title">Engineering studies</h3></header>
