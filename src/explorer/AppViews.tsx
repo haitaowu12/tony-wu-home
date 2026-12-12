@@ -113,7 +113,7 @@ export function Projects({ selected, select }: { selected?: string; select: (id?
 
 export function Playground({ open }: { open: OpenApp }) {
   const feature = publicProjects.find(item => item.title === "Breakwater")!;
-  return <div className="os-playground"><header><p className="os-kicker">Learning through play</p><h2>Games for one or a whole team.</h2><p>Pilot a rescue boat, plan a trip across Vancouver or run a workshop where each team sees a different part of the problem.</p></header>
+  return <div className="os-playground"><header><p className="os-kicker">Learning through play</p><h2>Games for one or a whole team.</h2><p>Pilot a rescue boat or run a workshop where each team sees a different part of the problem.</p></header>
     <button className="os-play-feature" onClick={() => open("projects", projectId(feature))}><img src={feature.preview!.src} width={feature.preview!.width} height={feature.preview!.height} alt={feature.preview!.alt} /><span><small>Single-player</small><strong>{feature.title}</strong><span>{feature.teaser}</span><b>Explore the game</b></span></button>
     <div className="os-play-list">{publicProjects.filter(item => item.group === "learning" && item !== feature).map(item => <button key={item.title} onClick={() => open("projects", projectId(item))}><span className="os-shelf-icon"><Icon name="play" size={28} /></span><span><small>{statusLabel(item)}</small><strong>{projectTitle(item)}</strong><span>{item.teaser}</span></span></button>)}</div>
   </div>;

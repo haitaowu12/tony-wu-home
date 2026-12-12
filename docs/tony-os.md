@@ -2,11 +2,11 @@
 
 ## December 2026 · Vancouver waterfront
 
-Home keeps the pixel portrait and six launchers. The train and the fixed **Play SkyTrain** link both open the unofficial game. **What’s new** opens the December selection at `?view=explorer&app=updates`. Use **Projects** to filter the public catalogue. Search accepts the original and display titles, Chinese titles, themes, teasers, summaries and current update text. Keyboard users can open search with Ctrl/Command+K.
+Home keeps the pixel portrait and six launchers. The waterfront train is decorative. SkyTrain is listed as a rough, unfinished prototype at the end of Projects and Playground. **What’s new** opens the December selection at `?view=explorer&app=updates`. Use **Projects** to filter the public catalogue. Search accepts the original and display titles, Chinese titles, themes, teasers, summaries and current update text. Keyboard users can open search with Ctrl/Command+K.
 
 Maintain the portfolio in `src/content/profile.ts`. For the next edition, change `edition` and replace the current public records’ `update` fields, using a unique order and a short description of something a visitor can try. The updates window, initial project sort and conventional page use the same data. The game artwork is an illustration. Existing project screenshots remain separate and can be enlarged.
 
-The Vancouver sunset is an original generated illustration in `public/assets/harbour.webp`. The viaduct and four-car train are separate vector elements. CSS moves the train as one unit, holds it at the stop, and keeps the link stationary. Pause stops the scene. Opening an app or dialog also pauses it. Device reduced motion or **Help → Reduced** shows the static train and removes spatial transitions. Mobile project navigation commits immediately so the Back control stays available.
+The Vancouver sunset is an original generated illustration in `public/assets/harbour.webp`. The viaduct and four-car train are separate vector elements. CSS moves the train as one unit and holds it at the stop. Pause stops the scene. Opening an app or dialog also pauses it. Device reduced motion or **Help → Reduced** shows the static train and removes spatial transitions. Mobile project navigation commits immediately so the Back control stays available.
 
 Build with `npm run build`, then run `npm run check:explorer` and `npm run test:focus`. The publishing targets are documented in PAGES.md. The notes below describe the previous release and the design decisions it retained.
 

@@ -20,9 +20,14 @@ try {
   assert(publicProjects.every(project => project.status !== 'local-private' && /^https:\/\//.test(project.link?.href ?? '')), 'Every Explorer project must have an existing public destination');
   assert.equal(new Set(apps.map(app => app.id)).size, apps.length);
   assert.equal(projectId(skyTrain), 'skytrain-metro-vancouver');
-  assert.equal(skyTrain.resources.length, 3);
+  assert.equal(skyTrain.status, 'prototype');
+  assert.equal(skyTrain.featured, false);
+  assert.equal(skyTrain.availabilityLabel, 'Rough, unfinished prototype');
+  assert.equal(skyTrain.link.href, 'https://skytrain-metro-vancouver.techiesea.chatgpt.site/');
+  assert.deepEqual(skyTrain.resources.map(link => link.href), ['atlas.html', 'credits.html'].map(path => skyTrain.link.href + path));
   assert.equal(publicProjects.filter(project => matchesProject(project, '普天之下')).length, 1);
   const { recentProjects } = await import(pathToFileURL(join(temporary, 'content/profile.js')));
+  assert(!recentProjects.includes(skyTrain));
   assert(recentProjects.every(project => publicProjects.includes(project)));
   assert.equal(new Set(recentProjects.map(project => project.update.order)).size, recentProjects.length);
   const viewports = [{ width: 320, height: 360 }, { width: 375, height: 670 }, { width: 768, height: 884 }, { width: 1440, height: 760 }];
@@ -40,6 +45,8 @@ try {
     }
   }
   const html = readFileSync('dist/index.html', 'utf8');
+  assert(html.includes(skyTrain.link.href) && html.includes(skyTrain.availabilityLabel));
+  assert(!html.slice(0, html.indexOf('</head>')).includes('SkyTrain'));
   for (const text of ['Tony <em>Wu.</em>', 'P.Eng (ON, BC), MIRSE, PMP, CSEP', 'Project source and credits', 'id="world-atlas"', 'id="playground"', 'view=explorer']) assert(html.includes(text), `Prerender must preserve ${text}`);
   for (const project of recentProjects) {
     assert(html.includes(project.link.href) && html.includes(project.update.text), project.title + ' must be available without JavaScript');

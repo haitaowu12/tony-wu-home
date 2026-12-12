@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Icon } from "./Icons";
-import { apps, skyTrain, type AppId } from "./model";
+import { apps, type AppId } from "./model";
 import { edition } from "../content/profile";
 
 const clock = new Intl.DateTimeFormat("en-US", {
@@ -80,13 +80,9 @@ export function Home({ open }: { open: (id: AppId, project?: string) => void }) 
           <button data-home-app="updates" onClick={() => open("updates")} title={edition}><i aria-hidden="true" />What’s new</button>
         </div>
       </section>
-      <div className="os-rail">
-        <div className="os-guideway" aria-hidden="true" />
-        <a className="os-game-link" href={skyTrain.link!.href} target="_blank" rel="noopener noreferrer">
-          <span className="os-train-label"><Icon name="play" size={20}/> Play SkyTrain</span>
-          <span className="os-sr-only"> Metro Vancouver (opens in a new tab)</span>
-          <Train />
-        </a>
+      <div className="os-rail" aria-hidden="true">
+        <div className="os-guideway" />
+        <Train />
       </div>
       <nav className="os-home-apps" id="os-home-apps" aria-label="Explore Tony OS">
         {shortcuts.map(app => <button key={app.id} data-home-app={app.id} onClick={() => open(app.id)}>

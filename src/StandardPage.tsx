@@ -30,6 +30,7 @@ const indexedProjects = [modelingProject, featuredProjects.find((project) => pro
 const learningProjects = featuredProjects.filter((project) => project.group === "learning");
 const asterfall = learningProjects.find((project) => project.title === "SE Learning Quest")!;
 const learningExperiments = learningProjects.filter((project) => project !== asterfall);
+const learningPrototypes = projects.filter((project) => project.group === "learning" && !project.featured && project.status === "prototype");
 const publishedNote = profile.fieldNotes[0]!;
 const developingNotes = profile.fieldNotes.slice(1);
 const otherPublications = profile.publications.filter((item) => item.title !== publishedNote.title);
@@ -334,6 +335,9 @@ function App() {
             {asterfall.link && <a className="text-link" href={asterfall.link.href}>Play Asterfall</a>}
           </article>
         </div>
+        {learningPrototypes.map((project) => project.link && (
+          <p key={project.title}><a href={project.link.href}>{project.title}</a> · {project.availabilityLabel ?? statusLabels[project.status]}</p>
+        ))}
       </section>
 
       <div className="reading-columns">

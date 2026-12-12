@@ -19,6 +19,10 @@ test('personal identity, public links and responsive content remain usable', asy
   const atlas = page.locator('#world-atlas');
   const modeling = page.locator('#modeling-lab');
   const play = page.locator('#asterfall');
+  const prototype = page.getByRole('link', { name: 'SkyTrain: Metro Vancouver', exact: true });
+  await expect(prototype).toHaveAttribute('href', 'https://skytrain-metro-vancouver.techiesea.chatgpt.site/');
+  await expect(prototype.locator('..')).toContainText('Rough, unfinished prototype');
+  await expect(page.locator('.learning-experiments')).not.toContainText('SkyTrain');
   await expect(atlas.getByRole('heading', { name: /World History Atlas/ })).toBeVisible();
   await expect(modeling.getByRole('heading', { name: 'Modeling Lab', exact: true })).toBeVisible();
   await expect(play.getByRole('heading', { name: 'Asterfall: The Last Relay', exact: true })).toBeVisible();
@@ -80,10 +84,9 @@ test('December projects, search and motion controls are usable in Explorer', asy
   await page.goto('?view=explorer');
   const home = page.getByRole('navigation', { name: 'Explore Tony OS' });
   await expect(home.getByRole('button')).toHaveCount(6);
-  const game = page.getByRole('link', { name: /^Play SkyTrain/ });
-  await expect(game).toBeInViewport();
-  await expect(game).toHaveAttribute('href', 'https://skytrain-metro-vancouver.techiesea.chatgpt.site/');
-  const train = game.locator('svg.os-train');
+  await expect(page.locator('[data-home] a[href*="skytrain-metro-vancouver"]')).toHaveCount(0);
+  const train = page.locator('.os-rail svg.os-train');
+  await expect(train).toBeVisible();
   if (info.project.name.endsWith('-reduce')) {
     await expect(train).toHaveCSS('animation-name', 'none');
     await expect(page.getByRole('button', { name: 'Pause scene' })).toBeHidden();
@@ -95,11 +98,11 @@ test('December projects, search and motion controls are usable in Explorer', asy
   }
   await page.getByRole('button', { name: 'What’s new' }).click();
   const updates = page.getByRole('region', { name: 'What’s new' });
-  await expect(updates.getByRole('heading', { level: 3 })).toHaveCount(8);
-  await updates.getByRole('button', { name: 'About SkyTrain: Metro Vancouver' }).click();
+  await expect(updates.getByRole('heading', { level: 3 })).toHaveCount(7);
+  await expect(updates).not.toContainText('SkyTrain');
+  await updates.getByRole('button', { name: 'About Breakwater' }).click();
   const projects = page.getByRole('region', { name: 'Projects', exact: true });
-  await expect(projects.getByRole('heading', { name: 'SkyTrain: Metro Vancouver' })).toBeVisible();
-  await expect(projects.getByRole('link', { name: /Explore Waterfront/ })).toHaveAttribute('href', /play\/journey.html$/);
+  await expect(projects.getByRole('heading', { name: 'Breakwater' })).toBeVisible();
   await page.goBack();
   await expect(updates.getByRole('heading', { level: 2 })).toBeFocused();
   await page.getByRole('banner').getByRole('button', { name: 'Back to Home' }).click();
@@ -112,4 +115,15 @@ test('December projects, search and motion controls are usable in Explorer', asy
   await expect(preview.locator('.os-symbol')).toHaveCSS('width', '15px');
   await preview.click();
   await expect(page.getByRole('dialog').getByRole('heading')).toHaveText('World History Atlas');
+});
+
+test('SkyTrain stays accessible as an unfinished prototype', async ({ page }) => {
+  await page.goto('?view=explorer&app=projects&project=skytrain-metro-vancouver');
+  const projects = page.getByRole('region', { name: 'Projects', exact: true });
+  await expect(projects.getByRole('heading', { name: 'SkyTrain: Metro Vancouver' })).toBeVisible();
+  await expect(projects.getByText('Rough, unfinished prototype', { exact: true })).toBeVisible();
+  const game = 'https://skytrain-metro-vancouver.techiesea.chatgpt.site/';
+  await expect(projects.getByRole('link', { name: /Try the prototype/ })).toHaveAttribute('href', game);
+  await expect(projects.getByRole('link', { name: /Network atlas/ })).toHaveAttribute('href', game + 'atlas.html');
+  await expect(projects.getByRole('link', { name: /Data sources/ })).toHaveAttribute('href', game + 'credits.html');
 });

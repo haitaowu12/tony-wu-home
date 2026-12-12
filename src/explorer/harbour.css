@@ -33,15 +33,15 @@
 .os-shell-controls { display:flex; align-items:center; gap:9px; }
 .os-local-time { display:flex; align-items:center; gap:9px; margin-right:13px; font-size:.9375rem; font-weight:500; font-variant-numeric:tabular-nums; }
 .os-local-time span { opacity:.86; }
-.os-shell-controls button,.os-intro-actions button,.os-train-label {
+.os-shell-controls button,.os-intro-actions button {
   display:inline-flex; align-items:center; justify-content:center; gap:9px;
   min-height:44px; padding:8px 16px; border:1px solid #ffffff47; border-radius:50px;
   color:#fff; background:var(--glass); backdrop-filter:blur(20px) saturate(1.25);
   box-shadow:var(--edge); font-size:.9375rem; font-weight:550; transition:transform .22s var(--os-ease),background-color .2s;
 }
-.os-shell-controls button:hover,.os-game-link:hover .os-train-label,.os-intro-actions button:hover { background-color:#ffffff32; transform:translateY(-2px); }
+.os-shell-controls button:hover,.os-intro-actions button:hover { background-color:#ffffff32; transform:translateY(-2px); }
 .os-shell-controls button:active,.os-intro-actions button:active { transform:scale(.97); }
-.os-shell-controls .os-symbol,.os-train-label .os-symbol,.os-app-icon>.os-symbol { filter:brightness(0) invert(1); }
+.os-shell-controls .os-symbol,.os-app-icon>.os-symbol { filter:brightness(0) invert(1); }
 .os-shell-controls .os-help-control,.os-shell-controls .os-pause { width:44px; padding:0; }
 .tony-os .os-top-search kbd { color:#fff; font:500 .8125rem/1.35 var(--os-font); margin-left:9px; background:none; border-color:#ffffff55; }
 .os-desktop { position:absolute; inset:var(--mast) 0 0; isolation:isolate; background:transparent; }
@@ -73,39 +73,26 @@
 .os-intro-actions button:first-child:hover { background:#e6f0ff; }
 .os-intro-actions button+button:hover { background-color:#132866e6; }
 .os-intro-actions i { width:8px; height:8px; background:#ffb68a; box-shadow:0 0 9px #ffba9066; border-radius:50%; }
-.os-rail { position:absolute; inset:auto 0 0; height:clamp(168px,22dvh,275px); }
+.os-rail { pointer-events:none; position:absolute; inset:auto 0 0; height:clamp(168px,22dvh,275px); }
 .os-guideway {
   position:absolute; inset:0;
   background:linear-gradient(#efb5ac 0 2px,#243262 2px 6px,#7781b0 6px 8px,#31396b 8px 14px,#0c1641 14px 19px,transparent 19px),
     url('/assets/viaduct.svg') center 15px / clamp(168px,17.4vw,268px) 100% repeat-x,
     linear-gradient(transparent,#040f3da3);
 }
-.os-game-link {
-  --anchor-x:calc(var(--stop) + var(--train-width) * .55);
-  position:absolute; left:var(--anchor-x); bottom:calc(100% + var(--train-width) * 30 / 446 + 14px);
-  display:flex; transform:translateX(-50%); text-decoration:none; border-radius:24px;
-}
-.os-game-link .os-train {
-  position:absolute; width:var(--train-width); top:calc(100% + 14px); left:calc(50% - var(--anchor-x));
+.os-rail .os-train {
+  position:absolute; width:var(--train-width); top:calc(var(--train-width) * -30 / 446); left:0;
   transform:translateX(var(--stop));
   animation:os-crossing 25s infinite; will-change:transform;
 }
 .os-train { display:block; width:100%; overflow:visible; filter:drop-shadow(0 2px 1px #06133270); }
-.os-train-label {
-  position:relative;
-  min-height:44px; padding:7px 17px; background-color:#0b1444d9; white-space:nowrap; font-size:.9375rem;
-  box-shadow:0 3px 16px #05103859; animation:os-panel-in .32s .2s backwards;
-}
-.os-train-label::after { position:absolute; content:""; bottom:-6px; left:calc(50% - 6px); width:12px; height:6px; clip-path:polygon(0 0,100% 0,50% 100%); background:#253263; }
-.os-game-link:hover .os-train-label { background-color:#061447; transform:translateY(-3px); }
 @keyframes os-crossing {
   0%,48% { transform:translateX(var(--stop)); animation-timing-function:cubic-bezier(.47,0,.81,.62); }
   67% { transform:translateX(102vw); }
   67.01% { transform:translateX(-102%); animation-timing-function:cubic-bezier(.24,.42,.43,1); }
   100% { transform:translateX(var(--stop)); }
 }
-.tony-os[data-paused=true] :is(.os-game-link .os-train,.os-stars i),
-.os-game-link:is(:hover,:focus-visible) .os-train { animation-play-state:paused; }
+.tony-os[data-paused=true] :is(.os-rail .os-train,.os-stars i) { animation-play-state:paused; }
 .os-home-layer[aria-hidden=true] { visibility:hidden; }
 .has-open-app .os-wallpaper { filter:brightness(.8); }
 html[data-os-reduce=true] .os-pause { display:none; }
@@ -165,7 +152,6 @@ html[data-os-reduce=true] .os-pause { display:none; }
   .os-home-apps { grid-template-columns:repeat(3,minmax(0,1fr)); width:min(390px,calc(100% - 32px)); row-gap:15px; padding:14px 7px; border-radius:28px; }
   .os-app-icon { width:54px; }
   .os-home-apps button { gap:6px; }
-  .os-game-link { --anchor-x:50vw; }
 }
 @media (max-width:760px) and (max-height:770px) {
   .os-home-layout { padding-top:2.5dvh; }
