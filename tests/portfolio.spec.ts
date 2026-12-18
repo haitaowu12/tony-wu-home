@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
 
+const prototypes = [
+  { title: 'Threadline', query: 'thread line', url: 'https://threadline-live-tony.techiesea.chatgpt.site/' },
+  { title: 'Drift', query: 'GTA 6', url: 'https://leonida-drift.techiesea.chatgpt.site/' },
+];
+
 // These checks protect explicit content/behavior decisions, not aesthetic quality.
 test('personal identity, public links and responsive content remain usable', async ({ page }, info) => {
   const errors: string[] = [];
@@ -71,13 +76,15 @@ test('the personal page and project explanations remain usable without JavaScrip
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tony Wu.');
     await expect(page.getByRole('link', { name: /See what I’m building/ })).toHaveAttribute('href', '#work');
     await page.locator('.release-notes summary').click();
-    for (const title of ['Threadline', 'Drift']) {
+    for (const { title, url } of prototypes) {
       const id = title.toLowerCase();
+      await expect(page.locator('.release-notes').getByRole('link', { name: 'Open ' + title })).toHaveAttribute('href', url);
       await page.getByRole('link', { name: title, exact: true }).click();
       await expect(page).toHaveURL(new RegExp('#' + id + '$'));
       const entry = page.locator('#' + id);
       await expect(entry.getByRole('heading', { name: title })).toBeInViewport();
       await expect(entry).toContainText('Private prototype');
+      await expect(entry.getByRole('link', { name: 'Open ' + title })).toHaveAttribute('href', url);
       await entry.locator('summary').click();
       await expect(entry.locator('details p')).toBeVisible();
     }
@@ -128,15 +135,19 @@ test('December projects, search and motion controls are usable in Explorer', asy
   await expect(page.getByRole('dialog').getByRole('heading')).toHaveText('World History Atlas');
 });
 
-test('private prototypes have searchable public write-ups without app links', async ({ page }) => {
-  for (const [title, query] of [['Threadline', 'thread line'], ['Drift', 'GTA 6']]) {
+test('private prototypes have direct app links and searchable public write-ups', async ({ page }) => {
+  for (const { title, query, url } of prototypes) {
     await page.goto('?view=explorer&app=updates');
     const updates = page.getByRole('region', { name: 'What’s new' });
+    const link = updates.getByRole('link', { name: 'Open ' + title });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', url);
+    await expect(link).toHaveAttribute('target', '_blank');
     await updates.getByRole('button', { name: 'About ' + title }).click();
     const detail = page.locator('.os-project-detail');
     await expect(detail.getByRole('heading', { name: title })).toBeVisible();
     await expect(detail).toContainText('Private prototype');
-    await expect(detail.getByRole('link')).toHaveCount(0);
+    await expect(detail.getByRole('link', { name: 'Open ' + title })).toHaveAttribute('href', url);
     await expect.poll(() => detail.locator('.os-project-cover').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await page.goto('?view=explorer');
     await page.getByRole('button', { name: 'Search apps and projects' }).click();

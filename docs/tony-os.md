@@ -4,7 +4,7 @@
 
 Home keeps the pixel portrait and six launchers. The waterfront train is decorative. SkyTrain is listed as a rough, unfinished prototype at the end of Projects and Playground. **What’s new** opens the December selection at `?view=explorer&app=updates`. Use **Projects** to filter the public catalogue. Search accepts the original and display titles, Chinese titles, themes, teasers, summaries and current update text. Keyboard users can open search with Ctrl/Command+K.
 
-Threadline and Drift have public descriptions and private apps. Their entries open project details in Explorer, and the standard page links to `#threadline` and `#drift`. Keep private app URLs out of the catalogue. The two cover illustrations are separate from the screenshots visitors can enlarge.
+Threadline and Drift have public descriptions and private apps. What’s new and the project details link directly to each app and label it as a private prototype. The standard page also links to `#threadline` and `#drift` so everyone can read the descriptions. The two cover illustrations are separate from the screenshots visitors can enlarge.
 
 Maintain the portfolio in `src/content/profile.ts`. For the next edition, change `edition` and replace the current public records’ `update` fields, using a unique order and a short description of something a visitor can try. The updates window, initial project sort and conventional page use the same data.
 

@@ -20,12 +20,12 @@ try {
   const privatePrototypes = ['threadline', 'drift'];
   for (const project of publicProjects) {
     assert.notEqual(project.status, 'local-private');
+    assert.match(project.link?.href ?? '', /^https:\/\//, project.title + ' must have an HTTPS destination');
     if (privatePrototypes.includes(projectId(project))) {
       assert.equal(project.status, 'prototype');
       assert.equal(project.availabilityLabel, 'Private prototype');
-      assert(!project.link && !project.resources && !project.learningGuide, 'Private prototypes have public descriptions only');
-    } else {
-      assert.match(project.link?.href ?? '', /^https:\/\//, project.title + ' must have a public destination');
+      assert.equal(project.link.restricted, true);
+      assert.equal(project.link.label, 'Open ' + project.title);
     }
   }
   assert.equal(new Set(apps.map(app => app.id)).size, apps.length);
@@ -60,9 +60,8 @@ try {
   assert(!html.slice(0, html.indexOf('</head>')).includes('SkyTrain'));
   for (const text of ['Tony <em>Wu.</em>', 'P.Eng (ON, BC), MIRSE, PMP, CSEP', 'Project source and credits', 'id="world-atlas"', 'id="playground"', 'view=explorer']) assert(html.includes(text), `Prerender must preserve ${text}`);
   for (const project of recentProjects) {
-    const destination = project.link?.href ?? '#' + projectId(project);
-    assert(html.includes(`href="${destination}"`) && html.includes(project.update.text), project.title + ' must be available without JavaScript');
-    if (!project.link) assert(html.includes(`id="${projectId(project)}"`) && html.includes(project.summary));
+    assert(html.includes(`href="${project.link.href}"`) && html.includes(project.update.text), project.title + ' must be available without JavaScript');
+    if (project.link.restricted) assert(html.includes(`id="${projectId(project)}"`) && html.includes(project.summary));
   }
   assert(!html.includes('dist/server'), 'Server output is not a public asset');
   console.log(`Explorer checks passed: ${publicProjects.length} existing public project routes, ${checked * 10} viewport/drag/resize bounds, prerendered identity and credits.`);

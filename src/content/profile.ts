@@ -1,6 +1,7 @@
 export type Link = {
   label: string;
   href: string;
+  restricted?: boolean;
 };
 
 export type SelectedProject = {
@@ -292,6 +293,7 @@ export const profile = {
       featured: true,
       themes: ["live captions", "technical decisions", "communication coaching"],
       cover: "./assets/threadline.svg",
+      link: { label: "Open Threadline", href: "https://threadline-live-tony.techiesea.chatgpt.site/", restricted: true },
     },
     {
       title: "Drift",
@@ -305,6 +307,7 @@ export const profile = {
       featured: true,
       themes: ["GTA VI", "bilingual field guide", "vehicle garage", "progress tracking"],
       cover: "./assets/drift.svg",
+      link: { label: "Open Drift", href: "https://leonida-drift.techiesea.chatgpt.site/", restricted: true },
     },
     {
       title: "World History Atlas",
@@ -695,6 +698,6 @@ export const profile = {
 };
 
 
-export const recentProjects = profile.projects
+export const recentProjects: SelectedProject[] = profile.projects
   .filter((project) => project.status !== "local-private" && project.update)
   .sort((a, b) => a.update!.order - b.update!.order);
