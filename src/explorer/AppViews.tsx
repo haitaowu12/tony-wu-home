@@ -9,6 +9,7 @@ type OpenApp = (id: AppId, project?: string) => void;
 
 function ProjectArt({ project }: { project: SelectedProject }) {
   if (project === skyTrain) return <span className="os-harbour-cover"><Train /></span>;
+  if (project.cover) return <img className="os-project-cover" src={project.cover} alt="" width="800" height="480" />;
   if (project.preview) return <img src={project.preview.smallSrc} alt="" width={project.preview.width} height={project.preview.height} loading="lazy" />;
   return <span className="os-title-art" data-kind={project.group} aria-hidden="true">
     <Icon name={project.group === "learning" ? "play" : "folder"} size={38} />
@@ -24,8 +25,8 @@ export function Updates({ open }: { open: OpenApp }) {
       <div><p className="os-kicker">{item.update!.label}</p>
         <h3>{item.title}</h3><p>{item.update!.text}</p>
         <div className="os-actions">
-          <a className="os-text-link" href={item.link!.href} target="_blank" rel="noopener noreferrer">{item.link!.label}<span className="os-sr-only"> (opens in a new tab)</span></a>
-          <button className="os-text-button" onClick={() => open("projects", projectId(item))} aria-label={`About ${item.title}`}>Details</button>
+          {item.link && <a className="os-text-link" href={item.link.href} target="_blank" rel="noopener noreferrer">{item.link.label}<span className="os-sr-only"> (opens in a new tab)</span></a>}
+          <button className="os-text-button" onClick={() => open("projects", projectId(item))} aria-label={`About ${item.title}`}>{item.link ? "Details" : `About ${item.title}`}</button>
         </div>
       </div>
     </section>)}
@@ -38,11 +39,11 @@ export function ProjectDetail({ project, back }: { project: SelectedProject; bac
   return <article className="os-project-detail">
     {back && <button className="os-back" onClick={back}> All projects</button>}
     <header><p className="os-kicker">{statusLabel(project)}</p><h2 tabIndex={-1}>{projectTitle(project)}{project.chineseTitle && <span lang="zh">{project.chineseTitle}</span>}</h2><p className="os-detail-lead">{project.teaser ?? project.summary}</p></header>
-    <div className="os-actions">
+    {(project.link || project.learningGuide) && <div className="os-actions">
       {project.link && <a className="os-button" href={project.link.href} target="_blank" rel="noopener noreferrer">{project.link.label === "Open" ? `Open ${projectTitle(project)}` : project.link.label}<span className="os-sr-only"> (opens in a new tab)</span></a>}
       {project.learningGuide && <a className="os-text-link" href={project.learningGuide.href} target="_blank" rel="noopener noreferrer">{project.learningGuide.label}<span className="os-sr-only"> (opens in a new tab)</span></a>}
-    </div>
-    {project === skyTrain && <div className="os-route-art"><ProjectArt project={project} /></div>}
+    </div>}
+    {(project === skyTrain || project.cover) && <div className="os-route-art"><ProjectArt project={project} /></div>}
     {project.preview && <figure className="os-project-image"><a href={project.preview.src} aria-label={`View full screenshot: ${projectTitle(project)}`} aria-haspopup="dialog" onClick={event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || typeof HTMLDialogElement === "undefined") return;
       event.preventDefault(); openPreview({ project, trigger: event.currentTarget });

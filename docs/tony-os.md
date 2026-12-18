@@ -4,7 +4,9 @@
 
 Home keeps the pixel portrait and six launchers. The waterfront train is decorative. SkyTrain is listed as a rough, unfinished prototype at the end of Projects and Playground. **What’s new** opens the December selection at `?view=explorer&app=updates`. Use **Projects** to filter the public catalogue. Search accepts the original and display titles, Chinese titles, themes, teasers, summaries and current update text. Keyboard users can open search with Ctrl/Command+K.
 
-Maintain the portfolio in `src/content/profile.ts`. For the next edition, change `edition` and replace the current public records’ `update` fields, using a unique order and a short description of something a visitor can try. The updates window, initial project sort and conventional page use the same data. The game artwork is an illustration. Existing project screenshots remain separate and can be enlarged.
+Threadline and Drift have public descriptions and private apps. Their entries open project details in Explorer, and the standard page links to `#threadline` and `#drift`. Keep private app URLs out of the catalogue. The two cover illustrations are separate from the screenshots visitors can enlarge.
+
+Maintain the portfolio in `src/content/profile.ts`. For the next edition, change `edition` and replace the current public records’ `update` fields, using a unique order and a short description of something a visitor can try. The updates window, initial project sort and conventional page use the same data.
 
 The Vancouver sunset is an original generated illustration in `public/assets/harbour.webp`. The viaduct and four-car train are separate vector elements. CSS moves the train as one unit and holds it at the stop. Pause stops the scene. Opening an app or dialog also pauses it. Device reduced motion or **Help → Reduced** shows the static train and removes spatial transitions. Mobile project navigation commits immediately so the Back control stays available.
 

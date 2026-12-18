@@ -17,7 +17,17 @@ try {
   writeFileSync(compiledModel, readFileSync(compiledModel, 'utf8').replace('"../content/profile"', '"../content/profile.js"'));
   const { apps, makeWindow, fitWindow, publicProjects, projectId, matchesProject, skyTrain } = await import(pathToFileURL(compiledModel));
   assert.equal(new Set(publicProjects.map(projectId)).size, publicProjects.length, 'Public project routes must be unique');
-  assert(publicProjects.every(project => project.status !== 'local-private' && /^https:\/\//.test(project.link?.href ?? '')), 'Every Explorer project must have an existing public destination');
+  const privatePrototypes = ['threadline', 'drift'];
+  for (const project of publicProjects) {
+    assert.notEqual(project.status, 'local-private');
+    if (privatePrototypes.includes(projectId(project))) {
+      assert.equal(project.status, 'prototype');
+      assert.equal(project.availabilityLabel, 'Private prototype');
+      assert(!project.link && !project.resources && !project.learningGuide, 'Private prototypes have public descriptions only');
+    } else {
+      assert.match(project.link?.href ?? '', /^https:\/\//, project.title + ' must have a public destination');
+    }
+  }
   assert.equal(new Set(apps.map(app => app.id)).size, apps.length);
   assert.equal(projectId(skyTrain), 'skytrain-metro-vancouver');
   assert.equal(skyTrain.status, 'prototype');
@@ -27,6 +37,7 @@ try {
   assert.deepEqual(skyTrain.resources.map(link => link.href), ['atlas.html', 'credits.html'].map(path => skyTrain.link.href + path));
   assert.equal(publicProjects.filter(project => matchesProject(project, '普天之下')).length, 1);
   const { recentProjects } = await import(pathToFileURL(join(temporary, 'content/profile.js')));
+  for (const id of privatePrototypes) assert(recentProjects.some(project => projectId(project) === id));
   assert(!recentProjects.includes(skyTrain));
   assert(recentProjects.every(project => publicProjects.includes(project)));
   assert.equal(new Set(recentProjects.map(project => project.update.order)).size, recentProjects.length);
@@ -49,7 +60,9 @@ try {
   assert(!html.slice(0, html.indexOf('</head>')).includes('SkyTrain'));
   for (const text of ['Tony <em>Wu.</em>', 'P.Eng (ON, BC), MIRSE, PMP, CSEP', 'Project source and credits', 'id="world-atlas"', 'id="playground"', 'view=explorer']) assert(html.includes(text), `Prerender must preserve ${text}`);
   for (const project of recentProjects) {
-    assert(html.includes(project.link.href) && html.includes(project.update.text), project.title + ' must be available without JavaScript');
+    const destination = project.link?.href ?? '#' + projectId(project);
+    assert(html.includes(`href="${destination}"`) && html.includes(project.update.text), project.title + ' must be available without JavaScript');
+    if (!project.link) assert(html.includes(`id="${projectId(project)}"`) && html.includes(project.summary));
   }
   assert(!html.includes('dist/server'), 'Server output is not a public asset');
   console.log(`Explorer checks passed: ${publicProjects.length} existing public project routes, ${checked * 10} viewport/drag/resize bounds, prerendered identity and credits.`);

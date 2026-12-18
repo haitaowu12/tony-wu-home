@@ -19,7 +19,7 @@ export const statusLabel = (project: SelectedProject) => project.availabilityLab
 
 export const skyTrain = publicProjects.find(project => projectId(project) === "skytrain-metro-vancouver")!;
 export const matchesProject = (project: SelectedProject, term: string) =>
-  [project.title, projectTitle(project), project.chineseTitle, project.teaser, project.summary,
+  [project.title, projectTitle(project), ...(project.searchAliases ?? []), project.chineseTitle, project.teaser, project.summary,
     project.update?.text, ...project.themes].join(" ").toLowerCase().includes(term.trim().toLowerCase());
 
 export type Bounds = { width: number; height: number };

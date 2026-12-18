@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#123555"/><stop offset=".58" stop-color="#06233e"/><stop offset="1" stop-color="#143957"/>
+    </linearGradient>
+    <linearGradient id="bubble" x2=".9" y2=".8">
+      <stop stop-color="#215672"/><stop offset="1" stop-color="#13334e"/>
+    </linearGradient>
+    <linearGradient id="reply" x2=".3" y2="1">
+      <stop stop-color="#a0f7df"/><stop offset="1" stop-color="#4ad7c2"/>
+    </linearGradient>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="26" height="26">
+      <circle cx="10" cy="10" r="1.5" fill="#92d8ff" opacity=".24"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v480H0z"/>
+  <path fill="url(#dots)" d="M0 0h800v480H0z"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-10 222H800M390 0V480" stroke="#9aeeff" opacity=".14" stroke-width="2" stroke-dasharray="6 10"/>
+    <path d="M245 110H448a60 60 0 0 1 60 60v82a60 60 0 0 1-60 60H310l-65 45v-45a60 60 0 0 1-60-60v-82a60 60 0 0 1 60-60Z" fill="url(#bubble)" stroke="#8fc3de" stroke-width="3"/>
+    <path d="M-5 222H58m14-12v24m14-39v54m14-42v30m14-57v84m14-65v46m14-29v12m14-6h48" stroke="#5ce6d3" stroke-width="6"/>
+    <path d="M222 212v20m17-37v54m17-78v102m17-88v74m17-51v28m17-38v48m17-87v126m17-104v82m17-62v42m17-29v16m17-44v72m17-90v108m17-81v54m17-38v22" stroke="#affcea" stroke-width="10"/>
+    <path d="M444 222h104a22 22 0 0 0 22-22v-19a22 22 0 0 1 22-22h208" stroke="#6edcca" stroke-width="4"/>
+    <circle cx="570" cy="195" r="9" fill="#b9fff0"/>
+    <path d="M487 244h99a52 52 0 0 1 52 52v7a52 52 0 0 1-52 52v31l-46-31h-53a52 52 0 0 1-52-52v-7a52 52 0 0 1 52-52Z" fill="url(#reply)" stroke="#c2fff2" stroke-width="3"/>
+    <path d="m501 300 23 22 46-46" stroke="#103c53" stroke-width="13"/>
+  </g>
+</svg>

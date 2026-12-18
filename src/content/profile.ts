@@ -5,7 +5,10 @@ export type Link = {
 
 export type SelectedProject = {
   title: string;
+  searchAliases?: string[];
   chineseTitle?: string;
+  /** Decorative cover for the catalogue, separate from real interface captures. */
+  cover?: string;
   /** Short, public-facing notes for the current edition, in feature order. */
   update?: { order: number; label: string; text: string };
   summary: string;
@@ -278,8 +281,34 @@ export const profile = {
   ] satisfies ExperienceChapter[],
   projects: [
     {
+      title: "Threadline",
+      searchAliases: ["Thread Line"],
+      update: { order: 1, label: "Private prototype", text: "Trace a decision back to the words that prompted it in a live technical discussion." },
+      group: "tool",
+      teaser: "Did we agree on a change, or did someone just suggest it?",
+      summary: "Threadline captions technical conversations as they happen. When it flags a possible decision, you can check the exact words behind it. It also offers feedback on how you communicate during the discussion.",
+      status: "prototype",
+      availabilityLabel: "Private prototype",
+      featured: true,
+      themes: ["live captions", "technical decisions", "communication coaching"],
+      cover: "./assets/threadline.svg",
+    },
+    {
+      title: "Drift",
+      searchAliases: ["GTA 6", "Grand Theft Auto VI"],
+      update: { order: 2, label: "Private prototype", text: "My unofficial GTA VI companion brings a bilingual field guide, map and personal garage together." },
+      group: "learning",
+      teaser: "A bilingual companion for exploring GTA VI and keeping track of your cars.",
+      summary: "Drift pairs a map and field guide with a progress tracker. In the garage, you can keep a wish list, look back at cars you’ve owned and try out modifications in a simulator. It’s an unofficial fan project.",
+      status: "prototype",
+      availabilityLabel: "Private prototype",
+      featured: true,
+      themes: ["GTA VI", "bilingual field guide", "vehicle garage", "progress tracking"],
+      cover: "./assets/drift.svg",
+    },
+    {
       title: "World History Atlas",
-      update: { order: 4, label: "History", text: "Play the timeline at your own pace. Pause at a date and compare the stories unfolding in different parts of the world." },
+      update: { order: 5, label: "History", text: "Play the timeline at your own pace. Pause at a date and compare the stories unfolding in different parts of the world." },
       teaser: "What else was happening in the world when the Southern Song ruled southern China?",
       chineseTitle: "普天之下",
       group: "atlas",
@@ -298,7 +327,7 @@ export const profile = {
     },
     {
       title: "Railway Anatomy",
-      update: { order: 2, label: "Guided study", text: "Predict what the control room will see when a set of points moves. Check your answer against the position and detection shown in the model." },
+      update: { order: 3, label: "Guided study", text: "Predict what the control room will see when a set of points moves. Check your answer against the position and detection shown in the model." },
       origin: ["I work in the railway industry, and I often see graduates arrive with strong engineering fundamentals but little exposure to how a railway works as a whole. Much of that picture has to be built on the job: how vehicles, track, power, signalling, communications, stations and the people around them fit together.", "I built Railway Anatomy to make that picture easier to explore. You can start with a familiar place or piece of equipment, look inside it, and follow the relationships into other systems. I hope it gives young professionals a useful starting point, and helps experienced practitioners see beyond their own discipline, compare explanations and share what they know."],
       group: "anatomy",
       teaser: "Follow a command from the control room to a turnout, then watch the wheels pass through it.",
@@ -323,7 +352,7 @@ export const profile = {
     },
     {
       title: "Engine Anatomy",
-      update: { order: 3, label: "Experiment", text: "When a helicopter asks for more power, will its shaft recover speed within 30 seconds? Make a prediction, then run the model or step through the readings." },
+      update: { order: 4, label: "Experiment", text: "When a helicopter asks for more power, will its shaft recover speed within 30 seconds? Make a prediction, then run the model or step through the readings." },
       origin: ["I began my career at Pratt & Whitney Canada, working on aircraft engine controls. This project grew from wanting to show how control logic connects with the engine’s moving parts.", "My daughter and I built the LEGO Technic H175 together. The real helicopter uses an engine from a programme I worked on, which gave us a personal reason to explore the model’s gears and rotor mechanisms."],
       group: "anatomy",
       teaser: "Trace the path from burning fuel to a turning rotor. Try a change in load and see how the engine responds.",
@@ -401,7 +430,7 @@ export const profile = {
     },
     {
       title: "Answer with SysML",
-      update: { order: 7, label: "Open source", text: "Follow a worked example from a source document to an editable SysML v2 model and a browser explanation. Inspect the evidence behind each view." },
+      update: { order: 8, label: "Open source", text: "Follow a worked example from a source document to an editable SysML v2 model and a browser explanation. Inspect the evidence behind each view." },
       group: "tool",
       teaser: "Turn engineering documents into an interactive explanation backed by an editable SysML v2 model.",
       summary:
@@ -441,7 +470,7 @@ export const profile = {
     },
     {
       title: "RAMS Workbench",
-      update: { order: 5, label: "Engineering tool", text: "Start with the ventilation study. Trace a failure to its controls, inspect a bow tie or fault tree, and check which evidence supports the decision." },
+      update: { order: 6, label: "Engineering tool", text: "Start with the ventilation study. Trace a failure to its controls, inspect a bow tie or fault tree, and check which evidence supports the decision." },
       teaser: "Review a hazard or failure mode and follow its controls, requirements and verification evidence in one workspace.",
       group: "tool",
       summary:
@@ -476,7 +505,7 @@ export const profile = {
     },
     {
       title: "Breakwater",
-      update: { order: 6, label: "Solo game", text: "Move a radio buoy, send a warning and check whether the ferry crew gets it in time. Replay the watch to find the missing link." },
+      update: { order: 7, label: "Solo game", text: "Move a radio buoy, send a warning and check whether the ferry crew gets it in time. Replay the watch to find the missing link." },
       group: "learning",
       teaser: "Pilot a rescue cutter and build a radio route to a moving ferry.",
       summary: "Three harbour watches put different links in the warning chain to the test. Position buoys, reach the ferry crew and read the timed record to see where the warning stopped. A floodgate drill lets you try the same reasoning on another system.",
@@ -494,7 +523,7 @@ export const profile = {
     },
     {
       title: "Signal Floor",
-      update: { order: 8, label: "Team workshop", text: "Give the floor team, runners and control room different information. Compare their accounts after an eight-minute shift to see where instructions broke down." },
+      update: { order: 9, label: "Team workshop", text: "Give the floor team, runners and control room different information. Compare their accounts after an eight-minute shift to see where instructions broke down." },
       group: "learning",
       teaser: "One team sees the board, another knows the goal, and runners carry messages between them.",
       summary: "Invite four, six or ten people into a room. Choose a human coordinator or automatic prompts, play an eight-minute shift, then compare what each team knew when it made a decision. The group can download its debrief notes and switch roles.",
@@ -667,5 +696,5 @@ export const profile = {
 
 
 export const recentProjects = profile.projects
-  .filter((project) => project.status !== "local-private" && project.update && project.link)
+  .filter((project) => project.status !== "local-private" && project.update)
   .sort((a, b) => a.update!.order - b.update!.order);

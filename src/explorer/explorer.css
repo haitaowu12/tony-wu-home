@@ -78,6 +78,7 @@ html.os-mode,.os-mode body { overflow:hidden; width:100%; height:100%; scrollbar
 .os-project-card:active { transform:scale(.99); }
 .os-project-card__image { width:100%; height:158px; overflow:hidden; display:grid; place-items:center; background:#e5e5ea; }
 .os-project-card__image>img { width:100%; height:100%; object-fit:cover; object-position:top center; }
+.os-project-card__image:has(>.os-project-cover) { display:block; height:auto; min-height:158px; aspect-ratio:2.1; }
 .os-project-card__image>.os-symbol { width:64px; height:64px; object-fit:contain; }
 .os-project-card__text { display:flex; flex-direction:column; flex:1; padding:17px; }
 .os-project-card small { color:#636366; font-size:12px; }
@@ -300,6 +301,8 @@ html[data-os-reduce=true]::view-transition-group(*),html[data-os-reduce=true]::v
 .os-update-art,.os-route-art { border-radius:14px; border:1px solid var(--os-line); overflow:hidden; aspect-ratio:1.65; }
 .os-update-art>img { width:100%; height:100%; object-fit:cover; object-position:top; }
 .os-route-art { margin:22px 0; aspect-ratio:2.6; }
+.os-route-art:has(>.os-project-cover) { aspect-ratio:2.25; }
+.tony-os img.os-project-cover { width:100%; height:100%; object-fit:cover; object-position:center; }
 .os-harbour-cover,.os-title-art { position:relative; display:block; width:100%; height:100%; background:url(/assets/harbour.webp) center 56%/cover; overflow:hidden; }
 .os-harbour-cover .os-train { position:absolute; bottom:15%; width:88%; left:6%; }
 .os-harbour-cover::after { content:""; position:absolute; bottom:0; width:100%; height:15%; background:linear-gradient(#efb596 3%,#374579 4% 18%,#111b49 19% 33%,transparent 34%),repeating-linear-gradient(90deg,transparent 0 10%,#172451 10% 14%,transparent 14% 29%); }

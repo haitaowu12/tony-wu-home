@@ -1,6 +1,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { PreviewProvider, usePreview } from "./components/ScreenshotViewer";
 import { edition, recentProjects, profile, type SelectedProject } from "./content/profile";
+import { projectId } from "./explorer/model";
 
 const statusLabels = { public: "Public", prototype: "Prototype", "local-private": "Local/private" };
 const navItems = [
@@ -13,8 +14,8 @@ const navItems = [
 const sectionIds = ["top", "work", "playground", "about", "writing", "contact"];
 const navSection = (id: string) => {
   if (["practice", "experience"].includes(id)) return "about";
-  if (["world-atlas", "modeling-lab", "railway-anatomy", "engine-anatomy", "anatomy", "engineering-studies", "collections", "rams-workbench", "railclear", "rail-energy"].includes(id)) return "work";
-  if (id === "asterfall") return "playground";
+  if (["world-atlas", "modeling-lab", "threadline", "railway-anatomy", "engine-anatomy", "anatomy", "engineering-studies", "collections", "rams-workbench", "railclear", "rail-energy"].includes(id)) return "work";
+  if (id === "asterfall" || id === "drift") return "playground";
   return id;
 };
 const projects: SelectedProject[] = profile.projects;
@@ -26,7 +27,8 @@ const modelingProject = featuredProjects.find((project) => project.title === "Mo
 const studyProjects = featuredProjects.filter((project) => project.title === "RailClear" || project.title === "RAMS Workbench").sort((a) => a.title === "RAMS Workbench" ? -1 : 1);
 const railEnergyProject = featuredProjects.find((project) => project.title === "Rail Energy")!;
 const anatomyProjects = featuredProjects.filter((project) => project.group === "anatomy");
-const indexedProjects = [modelingProject, featuredProjects.find((project) => project.title === "Answer with SysML")!, spotlightProject, featuredProjects.find((project) => project.title === "Leadership Toolbox")!];
+const indexedProjects = [modelingProject, featuredProjects.find((project) => project.title === "Answer with SysML")!, spotlightProject,
+  ...featuredProjects.filter((project) => ["Leadership Toolbox", "Threadline"].includes(project.title))];
 const learningProjects = featuredProjects.filter((project) => project.group === "learning");
 const asterfall = learningProjects.find((project) => project.title === "SE Learning Quest")!;
 const learningExperiments = learningProjects.filter((project) => project !== asterfall);
@@ -230,7 +232,8 @@ function App() {
         <details className="release-notes">
           <summary>What’s new in {edition}</summary>
           <ul>{recentProjects.map(project => <li key={project.title}>
-            <a href={project.link!.href}>{project.title}</a>
+            {project.link ? <a href={project.link.href}>{project.title}</a> :
+              <><a href={`#${projectId(project)}`} onClick={navigateToSection}>{project.title}</a> · {project.availabilityLabel}</>}
             <p>{project.update!.text}</p>
           </li>)}</ul>
         </details>
@@ -305,7 +308,7 @@ function App() {
         </section>
 
         <div className="project-index" role="group" aria-label="More selected work">
-          {indexedProjects.map((project) => <article key={project.title} id={project === modelingProject ? "modeling-lab" : undefined} tabIndex={project === modelingProject ? -1 : undefined}>
+          {indexedProjects.map((project) => <article key={project.title} id={projectId(project)} tabIndex={-1}>
             <header className="project-index__heading"><h3>{project.title}</h3>{project === spotlightProject ? <p className="availability">Research with Cleo Wong</p> : project.availabilityLabel && <p className="availability">{project.availabilityLabel}</p>}</header>
             <div className="project-index__body"><p>{project === modelingProject ? "Open a SysML v2 model. Explore its structure, review changes, and share a reader." : project.teaser ?? project.summary}</p>
               <details className="inline-details"><summary>{project === spotlightProject ? "The tailoring approach" : project.preview ? "Interface & project details" : "About the project"}</summary>{project !== spotlightProject && <p>{project.summary}</p>}
@@ -324,7 +327,7 @@ function App() {
       <section className="section playground" id="playground" aria-labelledby="playground-title" tabIndex={-1}>
         <header className="section-heading"><h2 id="playground-title">Learning through play.</h2><p>Stories, exercises, and workshop games for exploring systems, leadership, and how people work together.</p></header>
         <div className="learning-experiments" role="group" aria-label="Learning experiments">
-            {learningExperiments.map((project) => <article key={project.title}><h3>{project.title}</h3>{project.status === "prototype" && <p className="availability">{project.availabilityLabel ?? statusLabels[project.status]}</p>}<p>{project.teaser}</p>
+            {learningExperiments.map((project) => <article key={project.title} id={projectId(project)} tabIndex={-1}><h3>{project.title}</h3>{project.status === "prototype" && <p className="availability">{project.availabilityLabel ?? statusLabels[project.status]}</p>}<p>{project.teaser}</p>
               <details className="inline-details"><summary>About the project</summary><p>{project.summary}</p></details>
               {project.link && <a className="text-link" href={project.link.href}>{project.link.label === "Open" ? "Try the game" : project.link.label}</a>}
             </article>)}

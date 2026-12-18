@@ -70,6 +70,17 @@ test('the personal page and project explanations remain usable without JavaScrip
     await page.goto(baseURL!);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tony Wu.');
     await expect(page.getByRole('link', { name: /See what I’m building/ })).toHaveAttribute('href', '#work');
+    await page.locator('.release-notes summary').click();
+    for (const title of ['Threadline', 'Drift']) {
+      const id = title.toLowerCase();
+      await page.getByRole('link', { name: title, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp('#' + id + '$'));
+      const entry = page.locator('#' + id);
+      await expect(entry.getByRole('heading', { name: title })).toBeInViewport();
+      await expect(entry).toContainText('Private prototype');
+      await entry.locator('summary').click();
+      await expect(entry.locator('details p')).toBeVisible();
+    }
     await page.locator('#world-atlas summary').click();
     await expect(page.locator('#world-atlas')).toContainText('Jiangshan');
     await expect(page.getByRole('link', { name: 'Project source and credits', exact: true })).toBeVisible();
@@ -98,7 +109,7 @@ test('December projects, search and motion controls are usable in Explorer', asy
   }
   await page.getByRole('button', { name: 'What’s new' }).click();
   const updates = page.getByRole('region', { name: 'What’s new' });
-  await expect(updates.getByRole('heading', { level: 3 })).toHaveCount(7);
+  await expect(updates.getByRole('heading', { level: 3 })).toHaveCount(9);
   await expect(updates).not.toContainText('SkyTrain');
   await updates.getByRole('button', { name: 'About Breakwater' }).click();
   const projects = page.getByRole('region', { name: 'Projects', exact: true });
@@ -115,6 +126,26 @@ test('December projects, search and motion controls are usable in Explorer', asy
   await expect(preview.locator('.os-symbol')).toHaveCSS('width', '15px');
   await preview.click();
   await expect(page.getByRole('dialog').getByRole('heading')).toHaveText('World History Atlas');
+});
+
+test('private prototypes have searchable public write-ups without app links', async ({ page }) => {
+  for (const [title, query] of [['Threadline', 'thread line'], ['Drift', 'GTA 6']]) {
+    await page.goto('?view=explorer&app=updates');
+    const updates = page.getByRole('region', { name: 'What’s new' });
+    await updates.getByRole('button', { name: 'About ' + title }).click();
+    const detail = page.locator('.os-project-detail');
+    await expect(detail.getByRole('heading', { name: title })).toBeVisible();
+    await expect(detail).toContainText('Private prototype');
+    await expect(detail.getByRole('link')).toHaveCount(0);
+    await expect.poll(() => detail.locator('.os-project-cover').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await page.goto('?view=explorer');
+    await page.getByRole('button', { name: 'Search apps and projects' }).click();
+    const search = page.getByRole('dialog');
+    await search.getByRole('searchbox').fill(query);
+    await search.getByRole('button', { name: new RegExp(title) }).click();
+    await expect(page).toHaveURL(new RegExp('project=' + title.toLowerCase() + '$'));
+    await expect(detail.getByRole('heading', { name: title })).toBeVisible();
+  }
 });
 
 test('SkyTrain stays accessible as an unfinished prototype', async ({ page }) => {
