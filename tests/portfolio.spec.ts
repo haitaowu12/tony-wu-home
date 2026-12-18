@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-const prototypes = [
-  { title: 'Threadline', query: 'thread line', url: 'https://threadline-live-tony.techiesea.chatgpt.site/' },
-  { title: 'Drift', query: 'GTA 6', url: 'https://leonida-drift.techiesea.chatgpt.site/' },
+const webApps = [
+  { title: 'Threadline', query: 'thread line', url: 'https://threadline-alpha.web.app/', access: 'Invite-only alpha' },
+  { title: 'Drift', query: 'GTA 6', url: 'https://drift-leonida-play-827368.web.app/', access: 'Guest access · Sign in to sync' },
 ];
 
 // These checks protect explicit content/behavior decisions, not aesthetic quality.
@@ -76,14 +76,16 @@ test('the personal page and project explanations remain usable without JavaScrip
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tony Wu.');
     await expect(page.getByRole('link', { name: /See what I’m building/ })).toHaveAttribute('href', '#work');
     await page.locator('.release-notes summary').click();
-    for (const { title, url } of prototypes) {
+    for (const { title, url, access } of webApps) {
       const id = title.toLowerCase();
-      await expect(page.locator('.release-notes').getByRole('link', { name: 'Open ' + title })).toHaveAttribute('href', url);
+      const update = page.locator('.release-notes li').filter({ has: page.getByRole('link', { name: title, exact: true }) });
+      await expect(update).toContainText(access);
+      await expect(update.getByRole('link', { name: 'Open ' + title })).toHaveAttribute('href', url);
       await page.getByRole('link', { name: title, exact: true }).click();
       await expect(page).toHaveURL(new RegExp('#' + id + '$'));
       const entry = page.locator('#' + id);
       await expect(entry.getByRole('heading', { name: title })).toBeInViewport();
-      await expect(entry).toContainText('Private prototype');
+      await expect(entry).toContainText(access);
       await expect(entry.getByRole('link', { name: 'Open ' + title })).toHaveAttribute('href', url);
       await entry.locator('summary').click();
       await expect(entry.locator('details p')).toBeVisible();
@@ -135,18 +137,20 @@ test('December projects, search and motion controls are usable in Explorer', asy
   await expect(page.getByRole('dialog').getByRole('heading')).toHaveText('World History Atlas');
 });
 
-test('private prototypes have direct app links and searchable public write-ups', async ({ page }) => {
-  for (const { title, query, url } of prototypes) {
+test('web apps show access requirements and direct links in updates and project details', async ({ page }) => {
+  for (const { title, query, url, access } of webApps) {
     await page.goto('?view=explorer&app=updates');
     const updates = page.getByRole('region', { name: 'What’s new' });
-    const link = updates.getByRole('link', { name: 'Open ' + title });
+    const update = updates.locator('section').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+    await expect(update).toContainText(access);
+    const link = update.getByRole('link', { name: 'Open ' + title });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', url);
     await expect(link).toHaveAttribute('target', '_blank');
     await updates.getByRole('button', { name: 'About ' + title }).click();
     const detail = page.locator('.os-project-detail');
     await expect(detail.getByRole('heading', { name: title })).toBeVisible();
-    await expect(detail).toContainText('Private prototype');
+    await expect(detail).toContainText(access);
     await expect(detail.getByRole('link', { name: 'Open ' + title })).toHaveAttribute('href', url);
     await expect.poll(() => detail.locator('.os-project-cover').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await page.goto('?view=explorer');

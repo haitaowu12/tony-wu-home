@@ -1,7 +1,7 @@
 export type Link = {
   label: string;
   href: string;
-  restricted?: boolean;
+  showDetailsLink?: boolean;
 };
 
 export type SelectedProject = {
@@ -284,30 +284,30 @@ export const profile = {
     {
       title: "Threadline",
       searchAliases: ["Thread Line"],
-      update: { order: 1, label: "Private prototype", text: "Trace a decision back to the words that prompted it in a live technical discussion." },
+      update: { order: 1, label: "Invite-only alpha", text: "Trace a decision back to the words that prompted it in a live technical discussion." },
       group: "tool",
       teaser: "Did we agree on a change, or did someone just suggest it?",
       summary: "Threadline captions technical conversations as they happen. When it flags a possible decision, you can check the exact words behind it. It also offers feedback on how you communicate during the discussion.",
       status: "prototype",
-      availabilityLabel: "Private prototype",
+      availabilityLabel: "Invite-only alpha",
       featured: true,
       themes: ["live captions", "technical decisions", "communication coaching"],
       cover: "./assets/threadline.svg",
-      link: { label: "Open Threadline", href: "https://threadline-live-tony.techiesea.chatgpt.site/", restricted: true },
+      link: { label: "Open Threadline", href: "https://threadline-alpha.web.app/", showDetailsLink: true },
     },
     {
       title: "Drift",
       searchAliases: ["GTA 6", "Grand Theft Auto VI"],
-      update: { order: 2, label: "Private prototype", text: "My unofficial GTA VI companion brings a bilingual field guide, map and personal garage together." },
+      update: { order: 2, label: "Guest access · Sign in to sync", text: "My unofficial GTA VI companion brings a bilingual field guide, map and personal garage together." },
       group: "learning",
       teaser: "A bilingual companion for exploring GTA VI and keeping track of your cars.",
       summary: "Drift pairs a map and field guide with a progress tracker. In the garage, you can keep a wish list, look back at cars you’ve owned and try out modifications in a simulator. It’s an unofficial fan project.",
       status: "prototype",
-      availabilityLabel: "Private prototype",
+      availabilityLabel: "Guest access · Sign in to sync",
       featured: true,
       themes: ["GTA VI", "bilingual field guide", "vehicle garage", "progress tracking"],
       cover: "./assets/drift.svg",
-      link: { label: "Open Drift", href: "https://leonida-drift.techiesea.chatgpt.site/", restricted: true },
+      link: { label: "Open Drift", href: "https://drift-leonida-play-827368.web.app/", showDetailsLink: true },
     },
     {
       title: "World History Atlas",

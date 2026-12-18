@@ -232,10 +232,10 @@ function App() {
         <details className="release-notes">
           <summary>What’s new in {edition}</summary>
           <ul>{recentProjects.map(project => <li key={project.title}>
-            {project.link && !project.link.restricted ? <a href={project.link.href}>{project.title}</a> :
+            {project.link && !project.link.showDetailsLink ? <a href={project.link.href}>{project.title}</a> :
               <><a href={`#${projectId(project)}`} onClick={navigateToSection}>{project.title}</a> · {project.availabilityLabel}</>}
             <p>{project.update!.text}</p>
-            {project.link?.restricted && <a className="text-link" href={project.link.href}>{project.link.label}</a>}
+            {project.link?.showDetailsLink && <a className="text-link" href={project.link.href}>{project.link.label}</a>}
           </li>)}</ul>
         </details>
         <nav className="project-paths" aria-label="Explore projects by interest"><a onClick={navigateToSection} href="#engineering-studies">Engineering studies</a><a onClick={navigateToSection} href="#anatomy">Inside the system</a><a onClick={navigateToSection} href="#collections">Maps, models &amp; stories</a><a onClick={navigateToSection} href="#playground">Learning through play</a></nav>
